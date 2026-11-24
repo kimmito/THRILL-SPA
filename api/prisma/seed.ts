@@ -1,7 +1,7 @@
 import 'dotenv/config';
 
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../generated/prisma/client';
+import { Prisma, PrismaClient } from '../generated/prisma/client';
 import { Pool } from 'pg';
 
 const connectionString = process.env.DATABASE_URL ?? process.env.DB_URI;
@@ -389,7 +389,7 @@ async function main() {
       data: {
         title: 'Скидки на повторные посещения',
         slug: 'repeat-visits',
-        description: null,
+        description: Prisma.DbNull,
         offerItems: {
           create: [
             {
