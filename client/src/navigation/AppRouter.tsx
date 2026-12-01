@@ -17,20 +17,30 @@ export const AppRouter = () => {
 			component: Component,
 			protected: isProtected,
 			guestOnly,
-			roles
+			roles,
+			children,
+			index
 		} = route
 		const element = <Component />
+		const childRoutes = children?.map(renderRoute)
+		const nestedRoute = index ? (
+			<Route index element={element} />
+		) : (
+			<Route path={path.replace(/^\//, '')} element={element}>
+				{childRoutes}
+			</Route>
+		)
 
 		return isProtected ? (
 			<Route element={<ProtectedRoute roles={roles} />}>
-				<Route path={path.replace(/^\//, '')} element={element} />
+				{nestedRoute}
 			</Route>
 		) : guestOnly ? (
 			<Route element={<GuestRoute />}>
-				<Route path={path.replace(/^\//, '')} element={element} />
+				{nestedRoute}
 			</Route>
 		) : (
-			<Route path={path.replace(/^\//, '')} element={element} />
+			nestedRoute
 		)
 	}	
 

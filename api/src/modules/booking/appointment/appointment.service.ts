@@ -32,6 +32,12 @@ export class AppointmentsService {
     });
   }
 
+  async getAllAppointments() {
+    return this.service.client.appointment.findMany({
+      orderBy: { startAt: 'desc' },
+    });
+  }
+
   async cancelAppointment(userId: string, appointmentId: number) {
     const appointment = await this.service.client.appointment.findFirst({
       where: {

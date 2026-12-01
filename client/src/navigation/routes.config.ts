@@ -1,7 +1,13 @@
-import type { ComponentType } from 'react'
+import { type ComponentType, createElement } from 'react'
+import { Navigate } from 'react-router'
 
 import type { UserRole } from '@/types/user.types'
 
+import { AppointmentsPage } from '@/features/admin/components/sections/AppointmentsPage'
+import { ReviewsPage } from '@/features/admin/components/sections/ReviewsPage'
+import { SchedulePage } from '@/features/admin/components/sections/SchedulePage'
+import { StaffPage } from '@/features/admin/components/sections/StaffPage'
+import { ServicesPage } from '@/features/admin/components/sections/services/ServicesPage'
 import { AdminPanel } from '@/pages/admin-panel/AdminPanel'
 import { Login } from '@/pages/auth/Login'
 import { Register } from '@/pages/auth/Register'
@@ -20,7 +26,12 @@ export interface IRoute {
 	protected?: boolean
 	guestOnly?: boolean
 	roles?: UserRole[]
+	children?: IRoute[]
+	index?: boolean
 }
+
+const AdminIndexRedirect: ComponentType = () =>
+	createElement(Navigate, { to: 'schedule', replace: true })
 
 export const appRoutes: IRoute[] = [
 	{
@@ -63,6 +74,39 @@ export const appRoutes: IRoute[] = [
 		title: 'Админ-панель',
 		component: AdminPanel,
 		protected: true,
-		roles: ['ADMIN']
+		roles: ['ADMIN'],
+		children: [
+			{
+				path: '',
+				title: 'Переход к расписанию',
+				component: AdminIndexRedirect,
+				index: true
+			},
+			{
+				path: 'schedule',
+				title: 'Расписание',
+				component: SchedulePage
+			},
+			{
+				path: 'staff',
+				title: 'Сотрудники',
+				component: StaffPage
+			},
+			{
+				path: 'services',
+				title: 'Услуги',
+				component: ServicesPage
+			},
+			{
+				path: 'reviews',
+				title: 'Отзывы',
+				component: ReviewsPage
+			},
+			{
+				path: 'appointments',
+				title: 'Записи',
+				component: AppointmentsPage
+			}
+		]
 	}
 ]
