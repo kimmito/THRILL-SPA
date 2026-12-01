@@ -17,6 +17,7 @@ export class ServiceService {
         id: true,
         name: true,
         slug: true,
+        isActive: true,
         sortOrder: true,
         price: true,
         durationMinutes: true,

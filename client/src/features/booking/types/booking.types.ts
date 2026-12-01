@@ -52,7 +52,7 @@ export type Appointment = {
 	id: number
 	name: string
 	phone: string
-	userId: number
+	userId: string
 	guestEmail: string
 	guestCancellationTokenHash: string
 	staffId: number

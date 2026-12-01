@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
 
 import Footer from './Footer'
 import Header from './Header'
@@ -8,6 +8,9 @@ import { BookingProvider } from '@/features/booking/context/BookingProvider'
 import { FeedbackWidget } from '@/features/feedback/FeedbackWidget'
 
 export const Layout = () => {
+	const { pathname } = useLocation()
+	const isAdminPage = pathname.startsWith('/admin')
+
 	return (
 		<BookingProvider>
 			<div className='layout relative'>
@@ -44,7 +47,7 @@ export const Layout = () => {
 						<Outlet />
 					</main>
 					<Footer />
-					<FeedbackWidget />
+					{!isAdminPage && <FeedbackWidget />}
 				</div>
 			</div>
 		</BookingProvider>

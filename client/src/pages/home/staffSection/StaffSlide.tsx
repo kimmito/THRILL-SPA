@@ -21,7 +21,6 @@ export const StaffSlide = ({
 	instanceRef,
 	staff
 }: StaffSlideProps) => {
-	
 	const shouldDuplicateStaff = staff.length > 3 && staff.length < 6
 	const sliderStaff = shouldDuplicateStaff ? [...staff, ...staff] : staff
 	const activePerson = staff[currentSlide % staff.length]

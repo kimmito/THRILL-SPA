@@ -52,6 +52,12 @@ export class AppointmentsController {
     return this.appointmentsService.cancelGuestAppointment(appointmentId, token);
   }
 
+  @Get('admin/all')
+  @Authorization(UserRole.ADMIN)
+  getAllAppointments() {
+    return this.appointmentsService.getAllAppointments();
+  }
+
   @Patch('admin/cancel/:appointmentId')
   @Authorization(UserRole.ADMIN)
   cancelAppointmentAsAdmin(@Param('appointmentId', ParseIntPipe) appointmentId: number) {

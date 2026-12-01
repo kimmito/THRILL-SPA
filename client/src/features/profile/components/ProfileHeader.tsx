@@ -1,4 +1,5 @@
 import { RxAvatar } from 'react-icons/rx'
+import { useNavigate } from 'react-router'
 
 import { AppButton } from '@/components/ui/appButton/AppButton'
 
@@ -24,6 +25,7 @@ export const ProfileHeader = ({
 	setIsEditing,
 	logout
 }: ProfileHeaderProps) => {
+	const navigate = useNavigate()
 	return (
 		<div className='h-105'>
 			<div className=' flex items-center gap-4 mb-8 w-full hover:cursor-pointer'>
@@ -71,6 +73,18 @@ export const ProfileHeader = ({
 				isEditing={isEditing}
 				onCancel={() => setIsEditing(false)}
 			/>
+			{user?.role === 'ADMIN' && (
+				<AppButton
+					appVariant='outline'
+					className='text-[18px]! w-full p-4.5!'
+					onClick={() => {
+						navigate('/admin')
+						window.scrollTo(0, 0)
+					}}
+				>
+					Админ-Панель
+				</AppButton>
+			)}
 		</div>
 	)
 }
