@@ -30,6 +30,7 @@ export const StaffCard = ({
 					<p className='text-copy mt-1 text-[16px] leading-tight lg:text-[20px]'>
 						{member.role}
 					</p>
+<<<<<<< Updated upstream
 					{member.reviewCount > 0 ? (
 						<p className='mt-2 text-[12px] text-head'>
 							★ {member.rating?.toFixed(1)} · {member.reviewCount}{' '}
@@ -41,6 +42,11 @@ export const StaffCard = ({
 					{showCaption && member.reviews[0] ? (
 						<p className='mt-2 mx-auto max-w-100 line-clamp-2 text-[14px] text-copy'>
 							«{member.reviews[0].text}»
+=======
+					{member.reviewCount !== undefined ? (
+						<p className='text-copy mt-2 text-[14px]'>
+							Количество отзывов: {member.reviewCount}
+>>>>>>> Stashed changes
 						</p>
 					) : null}
 				</div>

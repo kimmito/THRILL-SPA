@@ -62,6 +62,7 @@ export const StaffSlide = ({
 					<div className='text-head text-[14px] lg:text-[20px]'>
 						{activePerson.role}
 					</div>
+<<<<<<< Updated upstream
 					{activePerson.reviewCount > 0 ? (
 						<>
 							<div className='mt-1 text-[14px] text-head lg:text-[18px]'>
@@ -74,6 +75,12 @@ export const StaffSlide = ({
 								</div>
 							) : null}
 						</>
+=======
+					{activePerson.reviewCount !== undefined ? (
+						<div className='text-copy mt-1 text-[14px]'>
+							Количество отзывов: {activePerson.reviewCount}
+						</div>
+>>>>>>> Stashed changes
 					) : null}
 				</div>
 				<AppButton
