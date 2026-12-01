@@ -1,6 +1,6 @@
 export type Review = {
 	id: number
-	imagePath: string
+	imagePath: string | null
 	stars: number
 	date: string
 	author: string

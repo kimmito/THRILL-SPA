@@ -20,7 +20,7 @@ export const SettingsModal = ({
 				<button
 					type='button'
 					onClick={onCancel}
-					className='!h-10 !border-[#786a99] !bg-[#0e0c15] !px-5 !text-[#e8e8e8] hover:!border-[#ffe476] hover:!text-[#ffe476]'
+					className='cursor-pointer !h-10 !border-[#786a99] !bg-[#0e0c15] !px-5 !text-[#e8e8e8] hover:!border-[#ffe476] hover:!text-[#ffe476]'
 				>
 					Закрыть
 				</button>

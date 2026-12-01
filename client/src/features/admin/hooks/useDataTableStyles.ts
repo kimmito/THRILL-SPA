@@ -7,7 +7,6 @@ export const useDataTableStyles = createStyles(({ css, prefixCls }) => {
 		customTable: css`
 			${antCls}-table {
 				background: #191526;
-				border-radius: 1rem;
 				overflow: hidden;
 				border: 1px solid #786a99;
 				box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
@@ -95,7 +94,6 @@ export const useDataTableStyles = createStyles(({ css, prefixCls }) => {
 				${antCls}-table-body::-webkit-scrollbar-thumb,
 				${antCls}-table-content::-webkit-scrollbar-thumb {
 					background: #786a99;
-					border-radius: 999px;
 					border: 2px solid #241d36;
 				}
 				${antCls}-table-body::-webkit-scrollbar-thumb:hover,
@@ -150,7 +148,6 @@ export const useDataTableStyles = createStyles(({ css, prefixCls }) => {
 				.${antCls}-pagination-jump-next {
 				background: #0e0c15 !important;
 				border: 1px solid #2a2342 !important;
-				border-radius: 8px !important;
 			}
 			&& .${antCls}-pagination-item a,
 			&& .${antCls}-pagination-item-link {
@@ -209,7 +206,7 @@ export const useDataTableStyles = createStyles(({ css, prefixCls }) => {
 				color: #4a4258 !important;
 				background: #14101f !important;
 			}
-			&& .${antCls}-select-selector  {
+			&& .${antCls}-select-selector {
 				background: #0e0c15 !important;
 				border-color: #2a2342 !important;
 				color: #cccccc !important;
@@ -249,7 +246,6 @@ export const useDataTableStyles = createStyles(({ css, prefixCls }) => {
 			padding: 8px;
 			background: #0e0c15;
 			border: 1px solid #786a99;
-			border-radius: 12px;
 			box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 
 			.${antCls}-checkbox-wrapper {
@@ -259,7 +255,7 @@ export const useDataTableStyles = createStyles(({ css, prefixCls }) => {
 				width: 100%;
 				margin: 0;
 				padding: 5px 8px;
-				border-radius: 8px;
+
 				color: #e8e8e8;
 				font-size: 15px;
 				line-height: 1.3;

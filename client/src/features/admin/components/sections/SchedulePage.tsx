@@ -1,1 +1,0 @@
-export const SchedulePage = () => <h2>Расписание</h2>

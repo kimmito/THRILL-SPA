@@ -24,7 +24,7 @@ export const AdminMenu = ({ collapsed }: { collapsed: boolean }) => {
 						<NavLink
 							className={({ isActive }) =>
 								clsx(
-									'group relative flex min-h-12 items-center rounded-lg border px-3 py-2 text-sm font-medium transition-all duration-200',
+									'group relative flex min-h-12 items-center border px-3 py-2 text-sm font-medium transition-all duration-200',
 									collapsed ? 'justify-center' : 'gap-2 lg:gap-3',
 									isActive
 										? 'border-[#786a99] bg-[#0e0c15] text-[#ffe476] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]'
@@ -39,7 +39,7 @@ export const AdminMenu = ({ collapsed }: { collapsed: boolean }) => {
 								<>
 									<span
 										className={clsx(
-											'absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full transition-all duration-200',
+											'absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 transition-all duration-200',
 											isActive
 												? 'bg-[#ffe476] opacity-100'
 												: 'bg-[#786a99] opacity-0 group-hover:opacity-60'

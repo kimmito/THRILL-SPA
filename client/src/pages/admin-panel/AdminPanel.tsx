@@ -11,7 +11,7 @@ export const AdminPanel = () => {
 		<div className='mt-20 min-h-[calc(100dvh-6rem)] w-full px-3 pb-4 sm:px-5 lg:px-8'>
 			<div className='flex min-h-[calc(100dvh-6rem)] items-stretch gap-3 lg:gap-6'>
 				<aside
-					className={`shrink-0 rounded-2xl border border-[#786a99] bg-[#191526] p-3 shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-[width] duration-300 lg:p-4 ${
+					className={`shrink-0 border border-[#786a99] bg-[#191526] p-3 shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-[width] duration-300 lg:p-4 ${
 						isSidebarCollapsed
 							? 'w-full lg:w-[76px]'
 							: 'w-full lg:w-60'
@@ -41,7 +41,7 @@ export const AdminPanel = () => {
 									: 'Свернуть боковое меню'
 							}
 							onClick={() => setIsSidebarCollapsed(value => !value)}
-							className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#786a99] bg-[#0e0c15] text-[#cccccc] transition-colors hover:border-[#ffe476] hover:text-[#ffe476] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffe476]'
+							className='flex h-10 w-10 shrink-0 items-center justify-center border border-[#786a99] bg-[#0e0c15] text-[#cccccc] transition-colors hover:border-[#ffe476] hover:text-[#ffe476] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffe476]'
 						>
 							<IoChevronBack
 								className={`h-5 w-5 transition-transform duration-300 ${
@@ -52,7 +52,7 @@ export const AdminPanel = () => {
 					</div>
 					<AdminMenu collapsed={isSidebarCollapsed} />
 				</aside>
-				<main className='min-h-[calc(100dvh-16rem)] min-w-0 flex-1 rounded-2xl border border-[#786a99] bg-[#191526]/70 px-4 py-6 shadow-[0_8px_32px_rgba(0,0,0,0.35)] sm:px-6 lg:min-h-[calc(100dvh-6rem)] lg:px-8'>
+				<main className='min-h-[calc(100dvh-16rem)] min-w-0 flex-1 border border-[#786a99] bg-[#191526]/70 px-4 py-6 shadow-[0_8px_32px_rgba(0,0,0,0.35)] sm:px-6 lg:min-h-[calc(100dvh-6rem)] lg:px-8'>
 					<Outlet />
 				</main>
 			</div>
