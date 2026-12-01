@@ -4,6 +4,7 @@ export interface StaffDto {
   photoPath: string;
   role: string;
   isActive: boolean;
+<<<<<<< Updated upstream
   rating: number | null;
   reviewCount: number;
   reviews: StaffReviewDto[];
@@ -16,4 +17,7 @@ export interface StaffReviewDto {
   author: string;
   text: string;
   imagePath: string | null;
+=======
+  reviewCount: number;
+>>>>>>> Stashed changes
 }
