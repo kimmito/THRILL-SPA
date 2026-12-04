@@ -13,8 +13,18 @@ export const StaffPage = () => {
 	const { staff, isLoading } = useStaff()
 	const [selectedStaff, setSelectedStaff] = useState<Staff | null>(null)
 	const columns: TableColumnsType<Staff> = [
-		{ key: 'name', dataIndex: 'name', title: 'Имя' },
-		{ key: 'role', dataIndex: 'role', title: 'Роль' },
+		{
+			key: 'name',
+			dataIndex: 'name',
+			title: 'Имя',
+			sorter: (a, b) => a.name.localeCompare(b.name, 'ru')
+		},
+		{
+			key: 'role',
+			dataIndex: 'role',
+			title: 'Роль',
+			sorter: (a, b) => a.role.localeCompare(b.role, 'ru')
+		},
 		{
 			key: 'actions',
 			title: 'Действия',

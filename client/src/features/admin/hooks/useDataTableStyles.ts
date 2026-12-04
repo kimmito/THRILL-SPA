@@ -32,7 +32,7 @@ export const useDataTableStyles = createStyles(({ css, prefixCls }) => {
 				}
 				${antCls}-table-thead .${antCls}-table-column-sorter-up.active,
         ${antCls}-table-thead .${antCls}-table-column-sorter-down.active {
-					color: #ffe476;
+					color: #ffe476 !important;
 				}
 
 				${antCls}-table-cell-fix-left,

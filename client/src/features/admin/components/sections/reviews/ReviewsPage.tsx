@@ -45,6 +45,7 @@ export const ReviewsPage = () => {
 			title: 'Отзыв',
 			dataIndex: 'text',
 			key: 'text',
+			sorter: (a, b) => a.text.localeCompare(b.text, 'ru'),
 			render: (text: string) =>
 				text.length > 100 ? `${text.slice(0, 100)}…` : text
 		},

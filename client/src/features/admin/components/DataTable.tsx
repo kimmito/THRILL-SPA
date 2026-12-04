@@ -105,6 +105,12 @@ export const DataTable = <T extends object>({
 					size='large'
 					rowKey={rowKey}
 					loading={loading}
+					sortDirections={['ascend', 'descend']}
+					locale={{
+						triggerAsc: 'Сортировать по возрастанию',
+						triggerDesc: 'Сортировать по убыванию',
+						cancelSort: 'Сортировка сброшена'
+					}}
 					pagination={
 						pagination ?? {
 							className: styles.pagination,

@@ -76,7 +76,7 @@ export const ProfileHeader = ({
 			{user?.role === 'ADMIN' && (
 				<AppButton
 					appVariant='outline'
-					className='text-[18px]! w-full p-4.5!'
+					className='text-[18px]! w-full p-4.5! mt-2'
 					onClick={() => {
 						navigate('/admin')
 						window.scrollTo(0, 0)
