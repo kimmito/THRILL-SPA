@@ -23,7 +23,7 @@ export class ScheduleController {
     return this.scheduleService.createStaffSchedule(staffId, dto);
   }
 
-  @Patch('/:scheduleId')
+  @Patch(':scheduleId')
   updateStaffSchedule(
     @Param('staffId', ParseIntPipe) staffId: number,
     @Param('scheduleId', ParseIntPipe) scheduleId: number,
@@ -32,7 +32,7 @@ export class ScheduleController {
     return this.scheduleService.updateStaffSchedule(staffId, scheduleId, dto);
   }
 
-  @Delete('/:scheduleId')
+  @Delete(':scheduleId')
   deleteStaffSchedule(
     @Param('staffId', ParseIntPipe) staffId: number,
     @Param('scheduleId', ParseIntPipe) scheduleId: number
