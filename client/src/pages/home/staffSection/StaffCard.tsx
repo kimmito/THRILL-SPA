@@ -44,7 +44,7 @@ export const StaffCard = ({
 							«{member.reviews[0].text}»
 =======
 					{member.reviewCount !== undefined ? (
-						<p className='text-copy mt-2 text-[14px]'>
+						<p className='mt-2 text-[14px] text-copy max-md:text-xs'>
 							Количество отзывов: {member.reviewCount}
 >>>>>>> Stashed changes
 						</p>

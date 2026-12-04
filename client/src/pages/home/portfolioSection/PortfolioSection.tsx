@@ -49,7 +49,7 @@ const PortfolioSection = () => {
 
 	return (
 		<section id='portfolio'>
-			<h2 className='text-8xl font-bold text-left pt-16 max-w-370 mx-auto uppercase'>
+			<h2 className='mx-auto max-w-370 pt-16 text-left text-8xl font-bold uppercase max-md:px-4 max-md:pt-10 max-md:text-4xl'>
 				Портфолио
 			</h2>
 			<div id='gallery' className='relative'>

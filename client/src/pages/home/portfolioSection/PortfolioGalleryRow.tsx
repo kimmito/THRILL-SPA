@@ -61,7 +61,7 @@ const PortfolioRowTitle = ({ text, mix }: PortfolioRowTitleProps) => {
 	return (
 		<p
 			className={clsx(
-				'pointer-events-none absolute top-17 -left-20 z-1 overflow-hidden text-nowrap text-center font-title text-[250px] uppercase select-none',
+				'pointer-events-none absolute top-17 -left-20 z-1 overflow-hidden text-nowrap text-center font-title text-[250px] uppercase select-none max-md:-left-10 max-md:top-10 max-md:text-[100px]',
 				mix || 'mix-blend-overlay'
 			)}
 		>

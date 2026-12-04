@@ -22,7 +22,7 @@ export const ServicesTabs = ({
 			ref={ref}
 			role='tablist'
 			aria-label='Выбор услуги'
-			className='w-371 mx-auto flex justify-between mb-10'
+			className='mx-auto mb-10 flex w-371 justify-between max-md:mb-6 max-md:w-full max-md:grid max-md:grid-cols-2 max-md:gap-2'
 		>
 			{categories.map(category => (
 				<div
@@ -36,7 +36,7 @@ export const ServicesTabs = ({
 						aria-selected={selectedCategory === category.id}
 						onClick={() => onSelectCategory(category.id)}
 						appVariant={selectedCategory === category.id ? 'active' : 'primary'}
-						className='px-20 text-head py-6 text-2xl! hover:bg-transparent hover:text-accent! hover:border-accent hover:opacity-75'
+						className='px-20 py-6 text-2xl! max-md:w-full max-md:px-2! max-md:py-3! max-md:text-base!'
 					>
 						{category.name}
 					</AppButton>

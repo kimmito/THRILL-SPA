@@ -32,8 +32,8 @@ const Profile = () => {
 	}
 
 	return (
-		<div className='h-105 flex flex-row items-center justify-center min-h-screen gap-3'>
-			<div className='max-w-xl w-full bg-base/80 border border-button/30 shadow-md p-10 min-h-100'>
+		<div className='flex h-105 min-h-screen flex-row items-center justify-center gap-3 max-md:h-auto max-md:flex-col max-md:items-stretch max-md:gap-4 max-md:px-4 max-md:py-6'>
+			<div className='min-h-100 w-full max-w-xl border border-button/30 bg-base/80 p-10 shadow-md max-md:min-h-0 max-md:p-5'>
 				<ProfileHeader
 					user={user}
 					isEditing={isEditing}
@@ -43,7 +43,7 @@ const Profile = () => {
 					setIsEditing={setIsEditing}
 				/>
 			</div>
-			<div className='max-w-xl w-full bg-base/80 border border-button/30 shadow-md p-10 min-h-100'>
+			<div className='min-h-100 w-full max-w-xl border border-button/30 bg-base/80 p-10 shadow-md max-md:min-h-0 max-md:p-5'>
 				<UserAppointments />
 			</div>
 		</div>

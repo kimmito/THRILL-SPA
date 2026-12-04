@@ -6,7 +6,7 @@ type ServicesConnectorLineProps = {
 export const ServicesConnectorLine = ({ line }: ServicesConnectorLineProps) => {
 	if (!line) return null
 	return (
-		<div className='pointer-events-none absolute inset-0'>
+		<div className='pointer-events-none absolute inset-0 max-md:hidden'>
 			<div
 				className='absolute bg-accent'
 				style={{

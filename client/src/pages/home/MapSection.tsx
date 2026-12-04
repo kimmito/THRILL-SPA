@@ -13,15 +13,15 @@ const MapSection = () => {
 			id='map'
 		>
 			<div className='relative flex w-full flex-col pt-16 justify-start gap-1 bg-panel p-10 pl-8 text-copy lg:w-1/2 lg:pl-20'>
-				<h3 className='mb-2 text-4xl font-bold'>Краеведа Соловьёва</h3>
-				<p className='mb-4 text-md text-copy/60'>
+				<h3 className='mb-2 text-4xl font-bold max-md:text-2xl'>Краеведа Соловьёва</h3>
+				<p className='mb-4 text-md text-copy/60 max-md:text-sm'>
 					Краснодар, ул. Краеведа Соловьёва 6, к. 3
 				</p>
-				<p className='text-2xl font-bold hover:text-accent'>
+				<p className='text-2xl font-bold hover:text-accent max-md:text-lg'>
 					<FaPhoneAlt className='mr-2 inline' size={14} />
 					<a href='tel:+79615177332'>+7 (961) 517-73-32</a>
 				</p>
-				<p className='text-[19px] hover:text-accent'>
+				<p className='text-[19px] hover:text-accent max-md:text-sm'>
 					<IoMdMailOpen className='group mr-1.5 inline' size={17} />
 					<a
 						href='mailto:thrill@gmail.com'
@@ -30,7 +30,7 @@ const MapSection = () => {
 						thrill@gmail.com
 					</a>
 				</p>
-				<p className='text-[16px]'>
+				<p className='text-[16px] max-md:text-sm'>
 					<FaCalendarCheck
 						className='relative bottom-0.5 mr-1.5 inline'
 						size={17}

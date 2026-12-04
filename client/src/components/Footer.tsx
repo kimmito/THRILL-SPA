@@ -82,8 +82,8 @@ const Footer = () => {
 
 	return (
 		<footer className='site-footer w-full gap-20 bg-dark px-4 py-10 text-copy'>
-			<div className='max-w-380 mx-auto justify-between flex'>
-				<div className='flex items-center max-w-2/7'>
+		<div className='mx-auto flex max-w-380 justify-between max-md:flex-col max-md:gap-6'>
+			<div className='flex max-w-2/7 items-center max-md:max-w-none'>
 					<p className='text-[14px] tracking-wide text-copy/60'>
 						&copy; 2026 THRILL. Все права защищены. <br />
 						Цены на нашем сайте не являются публичной офертой, актуальные цены
@@ -91,7 +91,7 @@ const Footer = () => {
 					</p>
 				</div>
 
-				<div>
+				<div className='max-md:hidden'>
 					<Row gutter={[10, 10]} className='font-semibold'>
 						{footerItems.map(item => (
 							<Col key={item.key} span={item.span}>
@@ -114,8 +114,31 @@ const Footer = () => {
 						))}
 					</Row>
 				</div>
-				<div>
-					<div className='flex gap-3 bottom-1 mb-2 relative'>
+				<nav className='hidden max-md:block' aria-label='Навигация в подвале'>
+					<ul className='grid grid-cols-2 gap-x-3 gap-y-2 font-semibold'>
+						{footerItems
+							.filter(item => item.label)
+							.map(item => (
+								<li key={item.key}>
+									<AppButton
+										appVariant='link'
+										className='inline-block text-left text-[14px]!'
+										onClick={() => {
+											if (item.categorySlug) {
+												scrollToServices(item.categorySlug)
+											} else if (item.sectionId) {
+												scrollToSection(item.sectionId)
+											}
+										}}
+									>
+										{item.label}
+									</AppButton>
+								</li>
+							))}
+					</ul>
+				</nav>
+				<div className='max-md:flex max-md:items-center max-md:justify-center max-md:gap-3'>
+					<div className='relative bottom-1 mb-2 flex gap-3 max-md:mb-0'>
 						{social.map(s => (
 							<AppButton
 								key={s.key}

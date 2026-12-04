@@ -10,7 +10,7 @@ const StaffSection = () => {
 
 	return (
 		<section id='staff' className='mb-10'>
-			<h2 className='block text-head mb-10 max-w-370 mx-auto text-right text-[96px] font-bold uppercase'>
+			<h2 className='mx-auto mb-10 block max-w-370 text-right text-[96px] font-bold uppercase text-head max-md:mb-6 max-md:px-4 max-md:text-4xl'>
 				Наши мастера
 			</h2>
 			{isLoading ? (
