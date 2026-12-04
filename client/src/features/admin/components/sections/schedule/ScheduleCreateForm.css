@@ -1,0 +1,73 @@
+.schedule-create-select.ant-select {
+	--ant-select-selector-bg: var(--color-dark);
+	--ant-select-clear-bg: var(--color-dark);
+	--ant-select-background-color: var(--color-dark);
+	--ant-select-color: var(--color-head);
+	--ant-select-border-color: var(--color-line);
+	--ant-select-height: 56px;
+	--ant-select-font-size: 20px;
+	--ant-select-padding-horizontal: 16px;
+	--ant-select-padding-vertical: 6px;
+	min-height: 56px;
+	align-items: center;
+}
+
+.schedule-create-select .ant-select-content {
+	color: var(--color-head);
+	font-size: 20px;
+	line-height: 1.4;
+	padding: 10px;
+}
+
+.schedule-create-select .ant-select-content input {
+	padding-inline: 12px;
+	color: var(--color-head);
+}
+
+.schedule-create-select .ant-select-content input::placeholder {
+	color: var(--color-copy);
+}
+
+.schedule-create-select .ant-select-arrow {
+	color: var(--color-head);
+}
+
+.schedule-create-select.ant-select.ant-select-outlined:not(
+		.ant-select-disabled
+	):hover,
+.schedule-create-select.ant-select.ant-select-focused {
+	--ant-select-border-color: var(--color-accent);
+	--ant-select-background-color: var(--color-dark);
+}
+
+.schedule-create-select-popup .ant-select-item {
+	padding: 10px 14px;
+	color: var(--color-copy);
+	font-size: 18px;
+}
+
+.schedule-create-select-popup
+	.ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+	background: var(--color-button);
+	color: var(--color-head);
+}
+
+.schedule-create-select-popup .ant-select-item-option-selected {
+	background: var(--color-button);
+	color: var(--color-accent);
+	font-weight: 600;
+}
+
+.schedule-create-select-popup {
+	border: 1px solid var(--color-line);
+	background: var(--color-dark);
+}
+
+.schedule-create-select.ant-select-focused {
+	outline: 1px solid var(--color-accent);
+	outline-offset: 1px;
+}
+
+.schedule-create-select.ant-select-disabled {
+	opacity: 0.6;
+}

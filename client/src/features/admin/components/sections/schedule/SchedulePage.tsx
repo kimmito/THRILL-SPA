@@ -1,6 +1,8 @@
 import { Button, type TableColumnsType } from 'antd'
 import { useState } from 'react'
 
+import { AppButton } from '@/components/ui/appButton/AppButton'
+
 import {
 	type AdminScheduleRow,
 	useAdminSchedules
@@ -8,17 +10,14 @@ import {
 import { DataTable } from '../../DataTable'
 import { SettingsModal } from '../../SettingsModal'
 
+import { ScheduleCreateForm } from './ScheduleCreateForm'
 import { ScheduleSettings } from './ScheduleSettings'
-
-const daysOfWeek = [
-	'Воскресенье',
-	'Понедельник',
-	'Вторник',
-	'Среда',
-	'Четверг',
-	'Пятница',
-	'Суббота'
-]
+import { daysOfWeek } from './schedule.constants'
+import type {
+	ScheduleCreateSubmitValues,
+	ScheduleSettingsSubmitValues
+} from './schedule.schemas'
+import { useScheduleMutation } from './useScheduleMutation'
 
 const formatTime = (minutes: number) => {
 	const hours = Math.floor(minutes / 60)
@@ -28,8 +27,56 @@ const formatTime = (minutes: number) => {
 
 export const SchedulePage = () => {
 	const { schedules, isLoading } = useAdminSchedules()
-	const [selectedSchedule, setSelectedSchedule] =
-		useState<AdminScheduleRow | null>(null)
+	const {
+		createSchedule,
+		isCreatingSchedule,
+		updateSchedule,
+		isUpdatingSchedule,
+		deleteSchedule,
+		isDeletingSchedule
+	} = useScheduleMutation()
+	const isScheduleBusy = isUpdatingSchedule || isDeletingSchedule
+	const [selectedScheduleId, setSelectedScheduleId] = useState<number | null>(
+		null
+	)
+	const [isEditing, setIsEditing] = useState(false)
+	const [isCreating, setIsCreating] = useState(false)
+	const selectedSchedule =
+		schedules.find(schedule => schedule.id === selectedScheduleId) ?? null
+
+	const closeModal = () => {
+		setSelectedScheduleId(null)
+		setIsEditing(false)
+	}
+
+	const saveSchedule = (values: ScheduleSettingsSubmitValues) => {
+		if (!selectedSchedule) return
+
+		updateSchedule(
+			{
+				staffId: selectedSchedule.staffId,
+				scheduleId: selectedSchedule.id,
+				data: values
+			},
+			{ onSuccess: closeModal }
+		)
+	}
+
+	const removeSchedule = () => {
+		if (!selectedSchedule) return
+
+		deleteSchedule(
+			{
+				staffId: selectedSchedule.staffId,
+				scheduleId: selectedSchedule.id
+			},
+			{ onSuccess: closeModal }
+		)
+	}
+
+	const addSchedule = (values: ScheduleCreateSubmitValues) => {
+		createSchedule(values, { onSuccess: () => setIsCreating(false) })
+	}
 
 	const columns: TableColumnsType<AdminScheduleRow> = [
 		{
@@ -66,7 +113,7 @@ export const SchedulePage = () => {
 			render: (_, schedule) => (
 				<Button
 					type='link'
-					onClick={() => setSelectedSchedule(schedule)}
+					onClick={() => setSelectedScheduleId(schedule.id)}
 					className='!font-semibold !text-[#ffe476] hover:!text-[#fff0a8]'
 				>
 					Подробнее
@@ -76,7 +123,15 @@ export const SchedulePage = () => {
 	]
 
 	return (
-		<>
+		<div className='relative'>
+			<AppButton
+				appVariant='outline'
+				className='absolute top-0 left-0'
+				onClick={() => setIsCreating(true)}
+			>
+				Добавить
+			</AppButton>
+
 			<DataTable<AdminScheduleRow>
 				dataSource={schedules}
 				columns={columns}
@@ -86,19 +141,43 @@ export const SchedulePage = () => {
 			/>
 
 			<SettingsModal
-				open={selectedSchedule !== null}
-				onCancel={() => setSelectedSchedule(null)}
+				open={selectedScheduleId !== null}
+				onCancel={closeModal}
+				onEdit={() => setIsEditing(true)}
+				onCancelEdit={() => setIsEditing(false)}
+				onDelete={removeSchedule}
+				isEditing={isEditing}
+				isSaving={isScheduleBusy}
+				editFormId='schedule-settings-form'
 			>
 				{selectedSchedule && (
 					<ScheduleSettings
+						key={selectedSchedule.id}
 						schedule={selectedSchedule}
 						dayName={
 							daysOfWeek[selectedSchedule.dayOfWeek] ?? 'Неизвестный день'
 						}
 						formatTime={formatTime}
+						onSubmit={saveSchedule}
+						isEditing={isEditing}
+						isSaving={isScheduleBusy}
 					/>
 				)}
 			</SettingsModal>
-		</>
+			<SettingsModal
+				open={!!isCreating}
+				onCancel={() => setIsCreating(false)}
+				isCreating
+				isSaving={isCreatingSchedule}
+				editFormId='schedule-create-form'
+			>
+				{isCreating && (
+					<ScheduleCreateForm
+						onSubmit={addSchedule}
+						isSaving={isCreatingSchedule}
+					/>
+				)}
+			</SettingsModal>
+		</div>
 	)
 }
