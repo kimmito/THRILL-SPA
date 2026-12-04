@@ -20,9 +20,9 @@ const baseClasses =
 
 const variantClasses: Record<AppButtonVariant, string> = {
 	primary:
-		'border-button bg-button px-6 py-4 text-[32px] leading-none text-copy uppercase hover:bg-transparent hover:text-accent hover:border-accent',
+		'border-button bg-button px-6 py-4 text-[20px] leading-none text-copy uppercase hover:bg-transparent hover:text-accent hover:border-accent',
 	outline:
-		'border-line bg-transparent px-6 py-4 text-[32px] leading-none text-copy uppercase hover:border-accent hover:text-[#414141] hover:bg-accent',
+		'border-line bg-transparent px-6 py-4 text-[20px] leading-none text-copy uppercase hover:border-accent hover:text-[#414141] hover:bg-accent',
 	active:
 		'border-accent bg-transparent px-6 py-4 text-[32px] leading-none text-accent! uppercase',
 	icon: 'h-11 w-11 border-icon bg-transparent p-0 text-copy hover:border-accent hover:text-button-hover hover:bg-accent transition-colors duration-200 ease',
@@ -37,7 +37,12 @@ export const AppButton = ({
 	return (
 		<Button
 			{...props}
-			className={clsx(baseClasses, variantClasses[appVariant], className)}
+			className={clsx(
+				baseClasses,
+				variantClasses[appVariant],
+				props.htmlType === 'submit' && 'text-[20px]!',
+				className
+			)}
 		/>
 	)
 }
