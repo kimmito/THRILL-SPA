@@ -17,6 +17,7 @@ import { Authorized } from '@src/modules/auth/decorators/authorized.decorator';
 import { OptionalAuthGuard } from '@src/modules/auth/guards/optional-auth.guard';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { RescheduleAppointmentDto } from './dto/reschedule-appointment.dto';
+import { CreateAdminAppointmentDto, UpdateAdminAppointmentDto } from './dto/admin-appointment.dto';
 import { AppointmentsService } from './appointment.service';
 
 @Controller('appointments')
@@ -44,6 +45,16 @@ export class AppointmentsController {
     return this.appointmentsService.cancelAppointment(userId, appointmentId);
   }
 
+  @Patch('reschedule/:appointmentId')
+  @Authorization()
+  rescheduleMyAppointment(
+    @Authorized('id') userId: string,
+    @Param('appointmentId', ParseIntPipe) appointmentId: number,
+    @Body() dto: RescheduleAppointmentDto
+  ) {
+    return this.appointmentsService.rescheduleMyAppointment(appointmentId, userId, dto);
+  }
+
   @Patch('guest/cancel/:appointmentId')
   cancelGuestAppointment(
     @Param('appointmentId', ParseIntPipe) appointmentId: number,
@@ -64,6 +75,15 @@ export class AppointmentsController {
     return this.appointmentsService.cancelAppointmentAsAdmin(appointmentId);
   }
 
+  @Patch('admin/update/:appointmentId')
+  @Authorization(UserRole.ADMIN)
+  updateAppointmentAsAdmin(
+    @Param('appointmentId', ParseIntPipe) appointmentId: number,
+    @Body() dto: UpdateAdminAppointmentDto
+  ) {
+    return this.appointmentsService.updateAppointmentAsAdmin(appointmentId, dto);
+  }
+
   @Patch('admin/reschedule/:appointmentId')
   @Authorization(UserRole.ADMIN)
   rescheduleAppointment(
@@ -71,5 +91,11 @@ export class AppointmentsController {
     @Body() dto: RescheduleAppointmentDto
   ) {
     return this.appointmentsService.rescheduleAppointment(appointmentId, dto);
+  }
+
+  @Post('admin/create')
+  @Authorization(UserRole.ADMIN)
+  createAppointmentAsAdmin(@Body() dto: CreateAdminAppointmentDto) {
+    return this.appointmentsService.createAppointmentAsAdmin(dto);
   }
 }

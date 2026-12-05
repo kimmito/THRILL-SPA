@@ -10,13 +10,14 @@
 	--ant-select-padding-vertical: 6px;
 	min-height: 56px;
 	align-items: center;
+	padding: 8px;
 }
 
 .schedule-create-select .ant-select-content {
 	color: var(--color-head);
 	font-size: 20px;
 	line-height: 1.4;
-	padding: 10px;
+	padding: 10px 38px 10px 10px;
 }
 
 .schedule-create-select .ant-select-content input {
@@ -29,6 +30,9 @@
 }
 
 .schedule-create-select .ant-select-arrow {
+	right: 16px;
+	inset-inline-end: 16px;
+	margin-inline-start: 10px;
 	color: var(--color-head);
 }
 
@@ -44,6 +48,11 @@
 	padding: 10px 14px;
 	color: var(--color-copy);
 	font-size: 18px;
+}
+
+.schedule-create-select-popup
+	.ant-select-item-option:not(.ant-select-item-option-disabled) {
+	cursor: pointer;
 }
 
 .schedule-create-select-popup
@@ -70,4 +79,30 @@
 
 .schedule-create-select.ant-select-disabled {
 	opacity: 0.6;
+}
+
+.appointment-reschedule-select.ant-select {
+	--ant-select-font-size: 14px;
+	--ant-select-padding-horizontal: 8px;
+}
+
+.appointment-reschedule-select .ant-select-content {
+	padding: 8px 34px 8px 8px;
+	font-size: 14px;
+}
+
+.appointment-reschedule-select .ant-select-content input {
+	padding-inline: 8px;
+	font-size: 14px;
+}
+
+.appointment-reschedule-select-popup .ant-select-item {
+	padding: 8px 12px;
+	font-size: 14px;
+	background-color: var(--color-base);
+	border-bottom: 1px solid black;
+}
+
+.appointment-reschedule-select-popup .ant-select-item:hover {
+	background-color: var(--color-button);
 }

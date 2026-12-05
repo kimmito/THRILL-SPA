@@ -5,7 +5,7 @@ export const AppointmentStatus = {
 	CONFIRMED: 'CONFIRMED',
 	CANCELLED: 'CANCELLED',
 	COMPLETED: 'COMPLETED',
-	NO_SHOW: 'NO_SHOW'
+	NOT_COME: 'NOT_COME'
 } as const
 
 export type AppointmentStatus =
@@ -52,14 +52,14 @@ export type Appointment = {
 	id: number
 	name: string
 	phone: string
-	userId: string
-	guestEmail: string
-	guestCancellationTokenHash: string
+	userId: string | null
+	guestEmail: string | null
+	guestCancellationTokenHash: string | null
 	staffId: number
 	serviceId: number
 	startAt: string
 	endAt: string
-	comment: string
+	comment: string | null
 	serviceNameSnapshot: string
 	staffNameSnapshot: string
 	priceSnapshot: number

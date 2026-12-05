@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 import { Loader } from '@/components/ui/Loader'
 import { AppButton } from '@/components/ui/appButton/AppButton'
 
@@ -8,6 +10,18 @@ import { useGetMyAppointments } from '@/features/booking/hooks/useAppointmentsSe
 export const UserAppointments = () => {
 	const { appointments, isLoading, isError } = useGetMyAppointments()
 	const { openBooking } = useBooking()
+	const [currentTime, setCurrentTime] = useState<number | null>(null)
+
+	useEffect(() => {
+		const updateCurrentTime = () => setCurrentTime(Date.now())
+		const initialUpdate = window.setTimeout(updateCurrentTime, 0)
+		const intervalId = window.setInterval(updateCurrentTime, 60_000)
+
+		return () => {
+			window.clearTimeout(initialUpdate)
+			window.clearInterval(intervalId)
+		}
+	}, [])
 
 	return (
 		<div className='max-h-105 overflow-y-scroll scrollbar-thumb-gray-400'>
@@ -32,6 +46,7 @@ export const UserAppointments = () => {
 						<AppointmentRow
 							key={appointment.id}
 							appointment={appointment}
+							currentTime={currentTime}
 						></AppointmentRow>
 					))
 				)}

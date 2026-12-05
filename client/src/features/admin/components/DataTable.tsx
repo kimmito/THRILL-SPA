@@ -92,7 +92,7 @@ export const DataTable = <T extends object>({
 		<div className='w-full min-w-0'>
 			<div className={styles.columnControls}>
 				<Dropdown popupRender={() => columnMenu} trigger={['click']}>
-					<Button className='!h-11 !border-[#786a99] !bg-[#0e0c15] !px-5 !text-[15px] !font-semibold !text-[#e8e8e8] hover:!border-[#ffe476] hover:!text-[#ffe476]'>
+					<Button className='!h-11 !cursor-pointer !border-[#786a99] !bg-[#0e0c15] !px-5 !text-[15px] !font-semibold !text-[#e8e8e8] hover:!border-[#ffe476] hover:!text-[#ffe476]'>
 						Настроить столбцы
 					</Button>
 				</Dropdown>

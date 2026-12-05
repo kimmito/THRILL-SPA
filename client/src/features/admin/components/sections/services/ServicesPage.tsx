@@ -77,7 +77,7 @@ export const ServicesPage = () => {
 					onClick={() => setSelectedService(service)}
 					className='!font-semibold !text-[#ffe476] hover:!text-[#fff0a8]'
 				>
-					Подробнее
+					Изменить
 				</Button>
 			)
 		}

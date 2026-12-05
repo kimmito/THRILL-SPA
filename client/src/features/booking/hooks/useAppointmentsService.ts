@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import toast from 'react-hot-toast'
 
 import { AppointmentsService } from '../services/appointments.service'
 import type { CreateAppointmentProps } from '../types/booking.types'
@@ -40,4 +41,30 @@ export const useCancelMyAppointment = () => {
 	})
 
 	return { cancelAppointment, isCancelling }
+}
+
+export const useRescheduleMyAppointment = () => {
+	const queryClient = useQueryClient()
+	const { mutate: rescheduleAppointment, isPending: isRescheduling } =
+		useMutation({
+			mutationKey: ['appointment', 'reschedule'],
+			mutationFn: ({
+				appointmentId,
+				startAt
+			}: {
+				appointmentId: number
+				startAt: string
+			}) => AppointmentsService.rescheduleMyAppointment(appointmentId, startAt),
+			onSuccess: async () => {
+				toast.success('Запись перенесена')
+				await Promise.all([
+					queryClient.invalidateQueries({ queryKey: ['appointments', 'my'] }),
+					queryClient.invalidateQueries({
+						queryKey: ['admin', 'appointments', 'all']
+					})
+				])
+			}
+		})
+
+	return { rescheduleAppointment, isRescheduling }
 }

@@ -1,0 +1,1 @@
+ALTER TYPE "AppointmentStatus" RENAME VALUE 'NO_SHOW' TO 'NOT_COME';
