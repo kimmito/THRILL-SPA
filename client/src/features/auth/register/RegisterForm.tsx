@@ -31,8 +31,8 @@ export const RegisterForm = () => {
 	const [recaptchaValue, setRecaptchaValue] = useState<string | null>(null)
 	const { register, isLoadingRegister } = useRegisterMutation()
 	const onSubmit = async (values: TypeRegisterSchema) => {
-		if (recaptchaValue) {
-			register({ data: values, recaptcha: recaptchaValue })
+		if (import.meta.env.DEV || recaptchaValue) {
+			register({ data: values, recaptcha: recaptchaValue ?? '' })
 		} else {
 			toast('Пожалуйста, завершите проверку reCAPTCHA', {
 				icon: '⚠️',
@@ -178,13 +178,15 @@ export const RegisterForm = () => {
 						</Form.Item>
 					)}
 				/>
-				<div className='flex justify-center mb-4'>
-					<ReCAPTCHA
-						theme='dark'
-						sitekey={recaptchaSiteKey}
-						onChange={setRecaptchaValue}
-					/>
-				</div>
+				{!import.meta.env.DEV && (
+					<div className='flex justify-center mb-4'>
+						<ReCAPTCHA
+							theme='dark'
+							sitekey={recaptchaSiteKey}
+							onChange={setRecaptchaValue}
+						/>
+					</div>
+				)}
 				<Form.Item style={{ marginBottom: 16 }}>
 					<AppButton
 						appVariant='primary'

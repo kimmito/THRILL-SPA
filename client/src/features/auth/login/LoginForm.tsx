@@ -24,7 +24,7 @@ export const LoginForm = () => {
 	const recaptchaSiteKey = import.meta.env.VITE_GOOGLE_RECAPTCHA_SITE_KEY
 
 	const onFinish = (values: TypeLoginForm) => {
-		if (!recaptchaValue) {
+		if (!import.meta.env.DEV && !recaptchaValue) {
 			toast('Пожалуйста, завершите проверку reCAPTCHA', {
 				icon: '⚠️',
 				style: { fontFamily: "'Arsenal SC', sans-serif" }
@@ -32,7 +32,7 @@ export const LoginForm = () => {
 			return
 		}
 
-		login({ data: values, recaptcha: recaptchaValue })
+		login({ data: values, recaptcha: recaptchaValue ?? '' })
 	}
 
 	return (
@@ -96,13 +96,15 @@ export const LoginForm = () => {
 					/>
 				</Form.Item>
 
-				<div className='flex justify-center mb-4'>
-					<ReCAPTCHA
-						theme='dark'
-						sitekey={recaptchaSiteKey}
-						onChange={setRecaptchaValue}
-					/>
-				</div>
+				{!import.meta.env.DEV && (
+					<div className='flex justify-center mb-4'>
+						<ReCAPTCHA
+							theme='dark'
+							sitekey={recaptchaSiteKey}
+							onChange={setRecaptchaValue}
+						/>
+					</div>
+				)}
 
 				<Form.Item style={{ marginBottom: 20 }}>
 					<AppButton

@@ -1,5 +1,6 @@
 import 'dotenv/config';
 
+import { hash } from 'argon2';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { Prisma, PrismaClient } from '../generated/prisma/client';
 import { Pool } from 'pg';
@@ -32,6 +33,28 @@ async function main() {
     await prisma.category.deleteMany();
     await prisma.shopItem.deleteMany();
     await prisma.shopCategory.deleteMany();
+
+    const adminEmail = process.env.ADMIN_EMAIL ?? 'admin@thrill.local';
+    const adminPassword = process.env.ADMIN_PASSWORD ?? 'Admin123!';
+    const adminPasswordHash = await hash(adminPassword);
+    await prisma.user.upsert({
+      where: { email: adminEmail },
+      update: {
+        password: adminPasswordHash,
+        displayName: 'Администратор',
+        role: 'ADMIN',
+        method: 'CREDENTIALS',
+        isVerified: true,
+      },
+      create: {
+        email: adminEmail,
+        password: adminPasswordHash,
+        displayName: 'Администратор',
+        role: 'ADMIN',
+        method: 'CREDENTIALS',
+        isVerified: true,
+      },
+    });
 
     const nailsCategory = await prisma.category.create({
       data: {

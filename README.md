@@ -30,6 +30,23 @@ copy .env.example .env
 npm run dev
 ```
 
-Frontend будет доступен по адресу `http://localhost:5173`, API — по адресу `http://localhost:4000/api`.
+Frontend будет доступен по адресу `http://localhost:5173`, API и Swagger UI - по адресу `http://localhost:4000/api`.
 
 Для запуска базы данных и Redis используется Docker Compose из каталога `api`.
+
+
+## Вход администратора
+
+После `npm run db:setup` seed создаёт администратора:
+
+- Email: `admin@thrill.local`
+- Пароль: `Admin123!`
+
+Пароль хранится в базе в виде Argon2-хэша. Для своих локальных данных задайте
+`ADMIN_EMAIL` и `ADMIN_PASSWORD` в `api/.env` **до** запуска seed. Seed
+восстанавливает для этого email указанные учётные данные при каждом запуске.
+
+Для обычного локального запуска не нужны реальные API-токены. В режиме разработки
+reCAPTCHA отключена и в интерфейсе, и на API, поэтому можно войти под
+администратором без ключей Google. 
+Вход через Google или Яндекс требует настоящих OAuth client ID и secret.
