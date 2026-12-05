@@ -4,7 +4,6 @@ export type Staff = {
 	photoPath: string
 	role: string
 	isActive: boolean
-<<<<<<< Updated upstream
 	rating: number | null
 	reviewCount: number
 	reviews: StaffReview[]
@@ -17,7 +16,4 @@ export type StaffReview = {
 	author: string
 	text: string
 	imagePath: string | null
-=======
-	reviewCount?: number
->>>>>>> Stashed changes
 }
