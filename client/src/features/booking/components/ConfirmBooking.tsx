@@ -65,7 +65,9 @@ export const ConfirmBooking = () => {
 			},
 			{
 				onSuccess: () => {
-					toast.success('Запись успешно создана')
+					toast.success(
+						'Заявка на запись отправлена. Администратор свяжется с вами для подтверждения.'
+					)
 					resetBooking()
 					closeBooking()
 				}
