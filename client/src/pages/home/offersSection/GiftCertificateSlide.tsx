@@ -1,16 +1,22 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router'
 
 import { AppButton } from '@/components/ui/appButton/AppButton'
 
-import GiftCertificateValueCard from './GiftCertificateValueCard'
+import { useAuth } from '@/hooks/useAuth'
+
 import type { Offer } from '@/types/offers.interface'
 
+import GiftCertificateValueCard from './GiftCertificateValueCard'
+import { useLogoutMutation } from '@/features/user/hooks/useLogoutMutation'
 
-
-const GiftCertificateSlide = ({offer}: {offer: Offer}) => {
+const GiftCertificateSlide = ({ offer }: { offer: Offer }) => {
 	const [selectedCertificate, setSelectedCertificate] = useState<string | null>(
 		null
 	)
+	const { user } = useAuth()
+	const { logout, isLoadingLogout } = useLogoutMutation()
+	const navigate = useNavigate()
 	return (
 		<div className='mt-17 max-md:mt-4'>
 			<div className='flex justify-center gap-20 max-md:flex-wrap max-md:gap-3'>
@@ -28,14 +34,18 @@ const GiftCertificateSlide = ({offer}: {offer: Offer}) => {
 					{offer.description?.map((text, index) => (
 						<p
 							key={`${index}-${text}`}
-							className={index === 0 ? 'mt-20 text-xl max-md:mt-6 max-md:text-base' : 'mt-4 text-xl max-md:text-base'}
+							className={
+								index === 0
+									? 'mt-20 text-xl max-md:mt-6 max-md:text-base'
+									: 'mt-4 text-xl max-md:text-base'
+							}
 						>
 							{text}
 						</p>
 					))}
 				</div>
 
-				<div className='mx-auto mt-15 w-max max-md:mt-6 max-md:w-full'>
+				<div className='mx-auto mt-15 w-max max-md:mt-6 max-md:w-full flex flex-col gap-10'>
 					<AppButton
 						appVariant='primary'
 						aria-label='Купить подарочный сертификат'
@@ -43,24 +53,37 @@ const GiftCertificateSlide = ({offer}: {offer: Offer}) => {
 					>
 						Приобрести
 					</AppButton>
+					{!user ? (
+					<div className='flex flex-col gap-2 max-md:text-sm'>
+						<AppButton
+							appVariant='link'
+							className='px-2'
+							onClick={() => navigate('/auth/login')}
+						>
+							<span>Войти в аккаунт</span>
+						</AppButton>
+						<AppButton
+							appVariant='link'
+							className='px-2'
+							onClick={() => navigate('/auth/register')}
+						>
+							Зарегистрироваться
+						</AppButton>
+					</div>
+				) : (
+					<AppButton
+						appVariant='link'
+						className='px-2 -mt-5 opacity-60 hover:opacity-100'
+						onClick={() => {
+							logout()
+						}}
+					>
+						{isLoadingLogout ? 'Выход...' : 'Выйти из аккаунта'}
+					</AppButton>
+				)}
 				</div>
 
-				<div className='mx-auto mt-10 flex max-w-100 flex-col gap-2 max-md:mt-5'>
-					<AppButton
-						appVariant='link'
-						className='text-xl '
-						aria-label='Войти в аккаунт'
-					>
-						Войти в аккаунт
-					</AppButton>
-					<AppButton
-						appVariant='link'
-						className='text-xl hover:text-accent! hover:underline!'
-						aria-label='Зарегистрироваться'
-					>
-						Зарегистрироваться
-					</AppButton>
-				</div>
+				
 			</div>
 		</div>
 	)

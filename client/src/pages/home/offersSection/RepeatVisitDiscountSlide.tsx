@@ -1,10 +1,19 @@
+import { useNavigate } from 'react-router'
+
 import { AppButton } from '@/components/ui/appButton/AppButton'
+
+import { useAuth } from '@/hooks/useAuth'
 
 import type { Offer } from '@/types/offers.interface'
 
 import ticketImage from '@/assets/images/ticket.png'
 
+import { useLogoutMutation } from '@/features/user/hooks/useLogoutMutation'
+
 const RepeatVisitDiscountSlide = ({ offer }: { offer: Offer }) => {
+	const { user } = useAuth()
+	const { logout, isLoadingLogout } = useLogoutMutation()
+	const navigate = useNavigate()
 	return (
 		<div className='mx-5 flex h-full flex-col items-center justify-center max-md:mx-0'>
 			<ul className='relative flex w-full max-w-325 justify-between [&>li:nth-child(odd)]:translate-y-1/5 max-md:flex-wrap max-md:justify-center max-md:gap-x-2 max-md:gap-y-4 max-md:[&>li:nth-child(odd)]:translate-y-0'>
@@ -28,7 +37,7 @@ const RepeatVisitDiscountSlide = ({ offer }: { offer: Offer }) => {
 				))}
 			</ul>
 			<div>
-				<div className='mx-auto mt-10 w-max max-md:mt-6 max-md:w-full'>
+				<div className='mx-auto mt-2 w-max max-md:mt-6 max-md:w-full'>
 					<AppButton
 						appVariant='primary'
 						aria-label='Получить скидку'
@@ -39,20 +48,34 @@ const RepeatVisitDiscountSlide = ({ offer }: { offer: Offer }) => {
 				</div>
 
 				<div className='mx-auto mt-10 flex max-w-100 flex-col gap-2 max-md:mt-5'>
-					<AppButton
-						appVariant='link'
-						className='text-xl'
-						aria-label='Войти в аккаунт'
-					>
-						Войти в аккаунт
-					</AppButton>
-					<AppButton
-						appVariant='link'
-						className='text-xl'
-						aria-label='Зарегистрироваться'
-					>
-						Зарегистрироваться
-					</AppButton>
+					{!user ? (
+						<div className='flex flex-col gap-2 max-md:text-sm'>
+							<AppButton
+								appVariant='link'
+								className='px-2'
+								onClick={() => navigate('/auth/login')}
+							>
+								<span>Войти в аккаунт</span>
+							</AppButton>
+							<AppButton
+								appVariant='link'
+								className='px-2'
+								onClick={() => navigate('/auth/register')}
+							>
+								Зарегистрироваться
+							</AppButton>
+						</div>
+					) : (
+						<AppButton
+							appVariant='link'
+							className='px-2 -mt-5 opacity-60 hover:opacity-100'
+							onClick={() => {
+								logout()
+							}}
+						>
+							{isLoadingLogout ? 'Выход...' : 'Выйти из аккаунта'}
+						</AppButton>
+					)}
 				</div>
 			</div>
 		</div>

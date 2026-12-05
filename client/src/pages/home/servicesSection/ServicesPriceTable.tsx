@@ -52,7 +52,7 @@ export const ServicesPriceTable = ({
 				<AppButton
 					className='flex-1'
 					appVariant='outline'
-					onClick={() => (window.location.hash = '#portfolio')}
+					onClick={() => (window.location.href = '#portfolio')}
 				>
 					Портфолио
 				</AppButton>

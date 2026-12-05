@@ -119,7 +119,7 @@ export const HeroSection = () => {
 				<img
 					src={heroImage}
 					alt='Салон красоты THRILL'
-					className='-z-1 h-[99vh] object-cover relative right-0 -top-14 shadow-lg shadow-fuchsia-950/20 rounded-b-lg overflow-hidden w-full'
+					className='-z-1 h-[99vh] object-cover relative right-0 -top-14 shadow-lg shadow-fuchsia-950/20 rounded-b-lg overflow-hidden w-full mix-blend-lighten opacity-60'
 				/>
 			</div>
 		</section>

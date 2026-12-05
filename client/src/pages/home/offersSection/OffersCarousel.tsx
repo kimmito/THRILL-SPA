@@ -16,6 +16,8 @@ type OffersCarouselProps = {
 	onOfferSelect: (index: number) => void
 }
 
+
+
 const renderSlide = (offer: Offer) => {
 	switch (offer.slug) {
 		case 'repeat-visits':
