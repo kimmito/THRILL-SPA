@@ -116,7 +116,7 @@ export const SchedulePage = () => {
 					onClick={() => setSelectedScheduleId(schedule.id)}
 					className='!font-semibold !text-[#ffe476] hover:!text-[#fff0a8]'
 				>
-					Подробнее
+					Изменить
 				</Button>
 			)
 		}

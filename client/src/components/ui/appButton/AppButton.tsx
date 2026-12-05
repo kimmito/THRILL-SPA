@@ -16,7 +16,7 @@ type AppButtonProps = ButtonProps & {
 }
 
 const baseClasses =
-	'inline-flex items-center justify-center border font-body font-normal shadow-none transition-colors'
+	'inline-flex cursor-pointer items-center justify-center border font-body font-normal shadow-none transition-colors disabled:cursor-not-allowed'
 
 const variantClasses: Record<AppButtonVariant, string> = {
 	primary:
