@@ -385,6 +385,7 @@ export class AppointmentsService {
           serviceId: dto.serviceId,
           startAt,
           endAt,
+          status: AppointmentStatus.PENDING,
           comment: dto.comment,
           serviceNameSnapshot: service.name,
           staffNameSnapshot: staff.name,
