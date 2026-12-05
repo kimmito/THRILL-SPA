@@ -20,26 +20,32 @@ export const FeedbackModal = ({ open, onClose }: FeedbackModalProps) => {
 		}, 3000)
 	}
 	return (
-		<AppModal open={open} onCancel={onClose} className='relative'>
+		<AppModal
+			open={open}
+			onCancel={onClose}
+			className='feedback-modal relative'
+		>
 			{isClosing ? (
-				<div className='max-w-3/4 m-auto text-center leading-none h-full flex flex-col justify-center items-center relative'>
-					<p className='text-5xl mb-5'>Спасибо за заявку!</p>
-					<p className='text-2xl'>Мы свяжемся с вами в ближайшее время.</p>
+				<div className='relative m-auto flex h-full max-w-3/4 flex-col items-center justify-center text-center leading-none max-md:max-w-none'>
+					<p className='mb-5 text-5xl max-md:text-3xl'>Спасибо за заявку!</p>
+					<p className='text-2xl max-md:text-lg'>
+						Мы свяжемся с вами в ближайшее время.
+					</p>
 					<AppButton onClick={() => {
 						onClose()
 					}}
 						appVariant='outline'
-						className='text-xl! mt-15'
+						className='mt-15 text-xl! max-md:mt-8 max-md:text-base!'
 					>
 						Закрыть форму
 					</AppButton>
 				</div>
 			) : (
 				<div className=''>
-					<h2 className='uppercase font-title text-[64px] text-center leading-none mb-1'>
+					<h2 className='mb-1 text-center font-title text-[64px] leading-none uppercase max-md:text-4xl'>
 						Thrill
 					</h2>
-					<p className='text-[32px] max-w-2/3 m-auto text-center leading-none mb-20'>
+					<p className='m-auto mb-20 max-w-2/3 text-center text-[32px] leading-none max-md:mb-8 max-md:max-w-none max-md:text-xl'>
 						Заполните форму и мы свяжемся с вами
 					</p>
 					<FeedbackForm onSuccess={onSuccess} />

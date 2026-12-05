@@ -20,16 +20,16 @@ export const ReviewSlider = ({ reviews }: { reviews: Review[] }) => {
 	return (
 		<div
 			ref={sliderRef}
-			className='keen-slider w-3/8 mr-0 bg-[#5F5F5F] h-[clamp(400px,60vh,700px)]! overflow-hidden relative'
+			className='keen-slider relative mr-0 h-[clamp(400px,60vh,700px)]! w-3/8 overflow-hidden bg-[#5F5F5F] max-md:h-[min(70vh,520px)]! max-md:w-full'
 		>
 			{reviews.map(review => (
 				<ReviewCard key={review.id} review={review} />
 			))}
-			<div className='keep-slider-controls absolute left-15 bottom-10 z-10 flex items-center gap-12'>
+			<div className='keep-slider-controls absolute bottom-10 left-15 z-10 flex items-center gap-12 max-md:bottom-4 max-md:left-4 max-md:gap-4'>
 				<AppButton
 					aria-label='Предыдущий отзыв'
 					appVariant='icon'
-					className='group h-12! w-12! min-w-12! rounded-none! text-button! border-button!'
+					className='group h-12! w-12! min-w-12! rounded-none! border-head! text-head!'
 					onClick={() => instanceRef.current?.prev()}
 				>
 					<IoChevronBack className='text-[28px] transition-colors duration-200 ease' />
@@ -37,7 +37,7 @@ export const ReviewSlider = ({ reviews }: { reviews: Review[] }) => {
 				<AppButton
 					aria-label='Следующий отзыв'
 					appVariant='icon'
-					className='group h-12! w-12! min-w-12! rounded-none!  text-button! border-button!'
+					className='group h-12! w-12! min-w-12! rounded-none! border-head! text-head!'
 					onClick={() => instanceRef.current?.next()}
 				>
 					<IoChevronBack className='rotate-180 text-[28px] transition-colors duration-200 ease' />

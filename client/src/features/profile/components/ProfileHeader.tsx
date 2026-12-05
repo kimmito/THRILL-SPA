@@ -27,8 +27,8 @@ export const ProfileHeader = ({
 }: ProfileHeaderProps) => {
 	const navigate = useNavigate()
 	return (
-		<div className='h-105'>
-			<div className=' flex items-center gap-4 mb-8 w-full hover:cursor-pointer'>
+		<div className='h-105 max-md:h-auto'>
+			<div className='mb-8 flex w-full flex-wrap items-center gap-4 hover:cursor-pointer max-md:gap-x-3 max-md:gap-y-4'>
 				{user?.picture ? (
 					<div className='relative group'>
 						<img
@@ -45,26 +45,28 @@ export const ProfileHeader = ({
 					</div>
 				)}
 
-				<p className='text-2xl font-bold m-0 leading-none cursor-auto flex-1'>
+				<p className='m-0 flex-1 cursor-auto text-2xl font-bold leading-none max-md:text-lg'>
 					{isEditing ? 'Редактирование профиля' : 'Профиль'}
 				</p>
-				<button
-					type='button'
-					className='text-sm! text-copy/80 cursor-pointer hover:text-copy'
-					onClick={() => {
-						logout()
-					}}
-				>
-					{isLoadingLogout ? 'Выход...' : 'Выйти из профиля'}
-				</button>
+				<div className='ml-auto flex items-center gap-3 max-md:ml-0 max-md:w-full max-md:gap-2'>
+					<button
+						type='button'
+						className='cursor-pointer text-sm! text-copy/80 hover:text-copy max-md:flex-1 max-md:border max-md:border-line max-md:px-3 max-md:py-3 max-md:text-center max-md:text-sm'
+						onClick={() => {
+							logout()
+						}}
+					>
+						{isLoadingLogout ? 'Выход...' : 'Выйти из профиля'}
+					</button>
 
-				<AppButton
-					appVariant='outline'
-					className='text-sm! shrink-0'
-					onClick={() => setIsEditing(!isEditing)}
-				>
-					{isEditing ? 'Отмена' : 'Редактировать'}
-				</AppButton>
+					<AppButton
+						appVariant='outline'
+						className='shrink-0 text-sm! max-md:flex-1 max-md:px-3! max-md:py-3! max-md:text-sm!'
+						onClick={() => setIsEditing(!isEditing)}
+					>
+						{isEditing ? 'Отмена' : 'Редактировать'}
+					</AppButton>
+				</div>
 			</div>
 
 			<SettingsForm

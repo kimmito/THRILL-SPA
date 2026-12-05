@@ -64,7 +64,7 @@ export const FeedbackForm = ({ onSuccess }: FeedbackFormProps) => {
 							placeholder={placeholder}
 							status={errors[name] ? 'error' : undefined}
 							variant='borderless'
-							className='bg-transparent text-[24px] text-copy mb-2 border-b w-100 mx-auto block text-center placeholder-copy/80'
+							className='mx-auto mb-2 block w-full border-b bg-transparent text-center text-[24px] text-copy placeholder-copy/80 max-md:text-lg'
 						/>
 					)}
 				/>
@@ -73,12 +73,12 @@ export const FeedbackForm = ({ onSuccess }: FeedbackFormProps) => {
 				htmlType='submit'
 				disabled={isSubmitting}
 				appVariant='primary'
-				className='uppercase w-full text-[24px]! mt-10 py-6!'
+				className='mt-10 w-full py-6 text-[24px]! uppercase max-md:mt-6 max-md:py-4! max-md:text-lg!'
 			>
 				Жду звонка
 			</AppButton>
 			<div>
-				<p className='text-center max-w-100 mx-auto mt-10'>
+				<p className='mx-auto mt-10 max-w-100 text-center max-md:mt-5 max-md:text-xs'>
 					Нажимая на кнопку “жду звонка”, вы соглашаетесь с <a href='/privacy-policy' className='text-copy underline'>политикой конфиденциальности</a> и <a className='text-copy underline' href="/data-processing-policy">политикой обработки персональных данных</a>.
 				</p>
 			</div>

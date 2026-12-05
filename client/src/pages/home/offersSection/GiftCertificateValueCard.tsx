@@ -35,7 +35,7 @@ const GiftCertificateValueCard = ({ value, onSelect, selected }: GiftCertificate
 
 	return (
 		<div
-			className={`relative grid cursor-pointer place-items-center overflow-hidden rounded-[27px] bg-[#090808] text-head hover:bg-accent/90 hover:text-[#090808] transition-color ease duration-500 hover:shadow-lg px-10 py-8 text-[52px] font-bold leading-none ${selected? 'bg-accent text-[#090808]! shadow-lg' : ''}`}
+			className={`relative grid cursor-pointer place-items-center overflow-hidden rounded-[27px] bg-[#090808] px-10 py-8 text-[52px] font-bold leading-none text-head transition-color duration-500 ease hover:bg-accent/90 hover:text-[#090808] hover:shadow-lg max-md:rounded-2xl max-md:px-5 max-md:py-4 max-md:text-3xl ${selected ? 'bg-accent text-[#090808]! shadow-lg' : ''}`}
 			onMouseEnter={animateIn}
 			onMouseLeave={animateOut}
 			onClick={() => onSelect(value)}

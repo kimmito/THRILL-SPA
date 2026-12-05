@@ -34,7 +34,7 @@ export const StaffSlide = ({
 					return (
 						<div
 							key={`${member.id}-${index}`}
-							className='keen-slider__slide w-[clamp(280px,24.5vw,470px)] min-w-[clamp(280px,24.5vw,470px)]'
+							className='keen-slider__slide w-[clamp(280px,24.5vw,470px)] min-w-[clamp(280px,24.5vw,470px)] max-md:w-[82vw] max-md:min-w-[82vw]'
 						>
 							<StaffCard
 								member={member}
@@ -62,7 +62,7 @@ export const StaffSlide = ({
 						{activePerson.role}
 					</div>
 					{activePerson.reviewCount !== undefined ? (
-						<div className='text-copy mt-1 text-[14px]'>
+						<div className='mt-1 text-[14px] text-copy max-md:text-xs'>
 							Количество отзывов: {activePerson.reviewCount}
 						</div>
 					) : null}

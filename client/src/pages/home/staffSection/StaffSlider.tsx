@@ -13,6 +13,22 @@ export const StaffSlider = ({ staff }: { staff: Staff[] }) => {
 	const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>({
 		loop: isSliderEnabled,
 		drag: isSliderEnabled,
+		breakpoints: {
+			'(max-width: 767px)': {
+				slides: {
+					perView: 1.15,
+					origin: 'center',
+					spacing: 16
+				}
+			},
+			'(min-width: 768px) and (max-width: 1023px)': {
+				slides: {
+					perView: 2.25,
+					origin: 'center',
+					spacing: 24
+				}
+			}
+		},
 		slides: {
 			perView: isSliderEnabled ? 3.5 : staff.length,
 			origin: 'center',

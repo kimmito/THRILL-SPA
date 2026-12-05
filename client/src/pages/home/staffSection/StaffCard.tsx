@@ -30,9 +30,8 @@ export const StaffCard = ({
 					<p className='text-copy mt-1 text-[16px] leading-tight lg:text-[20px]'>
 						{member.role}
 					</p>
-
 					{member.reviewCount !== undefined ? (
-						<p className='text-copy mt-2 text-[14px]'>
+						<p className='mt-2 text-[14px] text-copy max-md:text-xs'>
 							Количество отзывов: {member.reviewCount}
 						</p>
 					) : null}

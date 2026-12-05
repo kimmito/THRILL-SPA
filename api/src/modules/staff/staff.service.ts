@@ -6,7 +6,6 @@ import { StaffDto } from './staff.dto';
 export class StaffService {
   constructor(private readonly prisma: PrismaService) {}
   async getAll(): Promise<StaffDto[]> {
-<<<<<<< Updated upstream
     const staff = await this.prisma.client.staff.findMany({
       orderBy: {
         sortOrder: 'asc',
@@ -33,33 +32,7 @@ export class StaffService {
         },
       },
     });
-    return staff.map(this.toStaffDto);
-=======
-    return await this.prisma.client.staff
-      .findMany({
-        orderBy: {
-          sortOrder: 'asc',
-        },
-        select: {
-          id: true,
-          name: true,
-          photoPath: true,
-          role: true,
-          isActive: true,
-          _count: {
-            select: {
-              reviews: true,
-            },
-          },
-        },
-      })
-      .then(staff =>
-        staff.map(({ _count, ...member }) => ({
-          ...member,
-          reviewCount: _count.reviews,
-        }))
-      );
->>>>>>> Stashed changes
+    return staff.map(staff => this.toStaffDto(staff));
   }
   async getByStaffId(staffId: number) {
     const staff = await this.prisma.client.staff.findUnique({
@@ -132,7 +105,7 @@ export class StaffService {
     if (!staff || staff.length === 0) {
       throw new NotFoundException(`Мастер не найден или не оказывает выбранную услугу`);
     }
-    return staff.map(this.toStaffDto);
+    return staff.map(staffMember => this.toStaffDto(staffMember));
   }
 
   private toStaffDto(staff: {

@@ -16,6 +16,8 @@ type OffersCarouselProps = {
 	onOfferSelect: (index: number) => void
 }
 
+
+
 const renderSlide = (offer: Offer) => {
 	switch (offer.slug) {
 		case 'repeat-visits':
@@ -46,7 +48,7 @@ const OffersCarousel = ({
 	}
 
 	return (
-		<div className='offers-carousel relative h-full w-full'>
+		<div className='offers-carousel relative h-full w-full max-md:pb-12'>
 			<Carousel
 				autoplay
 				ref={carouselRef}
@@ -70,7 +72,7 @@ const OffersCarousel = ({
 			<AppButton
 				aria-label='Предыдущее предложение'
 				appVariant='icon'
-				className='h-10! w-10! min-w-10! rounded-none! p-0! absolute bottom-17 left-17'
+				className='absolute bottom-17 left-17 h-10! w-10! min-w-10! rounded-none! p-0! max-md:bottom-1 max-md:left-1'
 				onClick={() => carouselRef.current?.prev()}
 			>
 				<IoChevronBack className='text-xl text-line' />
@@ -79,7 +81,7 @@ const OffersCarousel = ({
 			<AppButton
 				aria-label='Следующее предложение'
 				appVariant='icon'
-				className='h-10! w-10! min-w-10! rounded-none! p-0! absolute bottom-17 right-17 hover:bg-accent'
+				className='absolute bottom-17 right-17 h-10! w-10! min-w-10! rounded-none! p-0! hover:bg-accent max-md:bottom-1 max-md:right-1'
 				onClick={() => carouselRef.current?.next()}
 			>
 				<IoChevronBack className='rotate-180 text-xl text-line' />

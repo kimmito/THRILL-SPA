@@ -117,40 +117,42 @@ const Header = () => {
 
 	return (
 		<header
-			className={`w-full h-18 fixed top-0 left-0 z-1000 transition-color duration-200 ${isShopPage || isHeroVisible ? 'bg-base/90' : 'bg-transparent'}`}
+			className={`fixed top-0 left-0 z-1000 h-18 w-full transition-color duration-200 max-md:h-16 ${isShopPage || isHeroVisible ? 'bg-base/90' : 'bg-transparent'}`}
 		>
-			<div className='container mx-auto h-full flex items-center justify-between px-6.5'>
+			<div className='container mx-auto flex h-full items-center justify-between px-6.5 max-md:gap-2 max-md:px-3'>
 				<div
-					className={`${isShopPage || isHeroVisible ? 'opacity-100' : 'opacity-0'} transition-opacity duration-500 flex items-center`}
+					className={`${isShopPage || isHeroVisible ? 'opacity-100' : 'opacity-0'} flex items-center transition-opacity duration-500 max-md:flex-1 max-md:gap-2 max-md:opacity-100 max-md:min-w-0`}
 				>
 					<AppButton
 						appVariant='link'
-						className='flex flex-col items-center mb-3 group/logo no-underline!'
+						className='group/logo mb-3 flex flex-col items-center no-underline! max-md:mb-0 max-md:shrink-0'
 						onClick={() => {
 							handleLogoClick()
 						}}
 					>
 						<div>
-							<p className='group-hover/logo:text-copy/70 transition-colors duration-300 font-title text-[36px] uppercase text-copy'>
+							<p className='font-title text-[36px] uppercase text-copy transition-colors duration-300 group-hover/logo:text-copy/70 max-md:text-[24px]'>
 								Thrill
 							</p>
-							<p className='group-hover/logo:text-copy/80 transition-colors duration-300 text-[13px] tracking-wider leading-0 text-head'>
+							<p className='text-[13px] leading-0 tracking-wider text-head transition-colors duration-300 group-hover/logo:text-copy/80 max-md:text-[8px] max-md:tracking-normal'>
 								Салон красоты в Краснодаре
 							</p>
 						</div>
 					</AppButton>
 					<AppButton
 						appVariant='primary'
-						className='text-lg! hover:text-accent! mx-7 px-7 py-4.5 hover:bg-transparent! shadow-lg '
+						className='mx-7 px-7 py-4.5 text-lg! shadow-lg hover:bg-transparent! hover:text-accent! max-md:mx-0 max-md:shrink-0 max-md:px-2! max-md:py-2! max-md:text-[12px]!'
 						onClick={() => openBooking()}
 					>
 						Онлайн-запись
 					</AppButton>
-					<Navigation />
+					<div className='max-md:hidden'>
+						<Navigation />
+					</div>
 					{user?.role === 'ADMIN' && (
 						<AppButton
 							appVariant='outline'
-							className='text-[18px]! p-4.5! ml-6'
+							className='ml-6 p-4.5! text-[18px]! max-md:hidden'
 							onClick={() => {
 								navigate('/admin')
 								window.scrollTo(0, 0)
@@ -161,7 +163,7 @@ const Header = () => {
 					)}
 				</div>
 
-				<div className='flex space-x-2 items-center'>
+				<div className='flex items-center space-x-2 max-md:space-x-1'>
 					{socialLinks.map(link => (
 						<AppButton
 							key={link.href}
@@ -171,20 +173,20 @@ const Header = () => {
 							aria-label={link.label}
 							icon={link.icon}
 							appVariant='icon'
-							className='size-10! min-w-10! [&_.ant-btn-icon]:flex [&_.ant-btn-icon]:items-center [&_.ant-btn-icon]:justify-center'
+							className='size-10! min-w-10! [&_.ant-btn-icon]:flex [&_.ant-btn-icon]:items-center [&_.ant-btn-icon]:justify-center max-md:hidden'
 						/>
 					))}
 					<AppButton
 						href='tel:+79615177332'
 						icon={<FaPhoneAlt size={18} />}
 						appVariant='icon'
-						className='w-full h-10! px-8 bg-button! text-[22px] hover:bg-transparent! hover:text-accent! hover:border-accent!'
+						className='h-10! w-full px-8 bg-button! text-[22px] hover:border-accent! hover:bg-transparent! hover:text-accent! max-md:hidden'
 					>
 						+7 (961) 517-73-32
 					</AppButton>
 					<AppButton
 						appVariant='icon'
-						className='w-10 h-10!'
+						className='h-10! w-10! max-md:h-8! max-md:w-8!'
 						onClick={() => {
 							navigate('/profile')
 							window.scrollTo(0, 0)
@@ -194,10 +196,10 @@ const Header = () => {
 							<img
 								src={user.picture}
 								alt='Avatar'
-								className='w-10 h-10 shrink-0 object-cover'
+								className='h-10 w-10 shrink-0 object-cover max-md:h-8 max-md:w-8'
 							/>
 						) : (
-							<div className='w-10 h-10 shrink-0 flex items-center justify-center rounded-full text-button text-2xl'>
+							<div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-2xl text-button max-md:h-8 max-md:w-8'>
 								{user?.displayName?.[0]?.toUpperCase() ?? <RxAvatar />}
 							</div>
 						)}
