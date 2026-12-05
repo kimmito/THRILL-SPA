@@ -3,7 +3,7 @@ import { Navigate } from 'react-router'
 
 import type { UserRole } from '@/types/user.types'
 
-import { AppointmentsPage } from '@/features/admin/components/sections/AppointmentsPage'
+import { AppointmentsPage } from '@/features/admin/components/sections/appointments/AppointmentsPage'
 import { ReviewsPage } from '@/features/admin/components/sections/reviews/ReviewsPage'
 import { SchedulePage } from '@/features/admin/components/sections/schedule/SchedulePage'
 import { ServicesPage } from '@/features/admin/components/sections/services/ServicesPage'

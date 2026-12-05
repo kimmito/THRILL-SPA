@@ -131,21 +131,60 @@ export class AvailabilityService {
     excludeAppointmentId?: number
   ): Promise<Date> {
     const service = await this.getBookableService(serviceId);
-    const endAt = new Date(startAt.getTime() + service.durationMinutes * 60_000);
+    return this.assertAvailableDuration(
+      staffId,
+      startAt,
+      service.durationMinutes,
+      excludeAppointmentId
+    );
+  }
+
+  async assertSlotAvailableWithDuration(
+    serviceId: number,
+    staffId: number,
+    startAt: Date,
+    durationMinutes: number,
+    excludeAppointmentId?: number
+  ): Promise<Date> {
+    await this.getBookableService(serviceId);
+    return this.assertAvailableDuration(staffId, startAt, durationMinutes, excludeAppointmentId);
+  }
+
+  private async assertAvailableDuration(
+    staffId: number,
+    startAt: Date,
+    durationMinutes: number,
+    excludeAppointmentId?: number
+  ): Promise<Date> {
+    if (!Number.isInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 1440) {
+      throw new BadRequestException('Длительность услуги должна быть от 1 до 1440 минут');
+    }
+
+    if (Number.isNaN(startAt.getTime())) {
+      throw new BadRequestException('Укажите корректные дату и время');
+    }
+
+    const endAt = new Date(startAt.getTime() + durationMinutes * 60_000);
 
     if (startAt < new Date()) {
       throw new BadRequestException('Нельзя записаться на прошедшее время');
     }
 
     const context = await this.getSlotContext(staffId, startAt, endAt, excludeAppointmentId);
-    if (!this.isSlotAvailable(context, startAt, endAt, service.durationMinutes)) {
+    if (!this.isSlotAvailable(context, startAt, endAt, durationMinutes)) {
       throw new ConflictException('Выбранное время недоступно для записи');
     }
 
     return endAt;
   }
 
-  private async calculateStaffSlots(serviceId: number, staffId: number, date: Date) {
+  private async calculateStaffSlots(
+    serviceId: number,
+    staffId: number,
+    date: Date,
+    requestedDuration?: number,
+    excludeAppointmentId?: number
+  ) {
     const dayStart = new Date(date);
     dayStart.setHours(0, 0, 0, 0);
     const dayEnd = new Date(date);
@@ -156,20 +195,21 @@ export class AvailabilityService {
       return result;
     };
     const service = await this.getBookableService(serviceId);
-    const context = await this.getSlotContext(staffId, date, dayEnd);
+    const durationMinutes = requestedDuration ?? service.durationMinutes;
+    const context = await this.getSlotContext(staffId, date, dayEnd, excludeAppointmentId);
     const slots = [];
     for (const schedule of context.schedules) {
       for (
         let startMinute = schedule.startMinute;
-        startMinute + service.durationMinutes <= schedule.endMinute;
+        startMinute + durationMinutes <= schedule.endMinute;
         startMinute += 15
       ) {
-        const endMinute = startMinute + service.durationMinutes;
+        const endMinute = startMinute + durationMinutes;
         const candidateStartAt = toDateTime(startMinute);
         const candidateEndAt = toDateTime(endMinute);
         if (
           candidateStartAt < new Date() ||
-          !this.isSlotAvailable(context, candidateStartAt, candidateEndAt, service.durationMinutes)
+          !this.isSlotAvailable(context, candidateStartAt, candidateEndAt, durationMinutes)
         ) {
           continue;
         }
@@ -181,7 +221,7 @@ export class AvailabilityService {
     }
     return slots;
   }
-  async getAvailableSlots(dto: GetAvailabilityDto) {
+  async getAvailableSlots(dto: GetAvailabilityDto, excludeAppointmentId?: number) {
     const selectedDate = this.parseDate(dto.date);
     const staff = await this.staffService.getByServiceId(dto.serviceId);
 
@@ -195,7 +235,9 @@ export class AvailabilityService {
       const calculatedSlots = await this.calculateStaffSlots(
         dto.serviceId,
         dto.staffId,
-        selectedDate
+        selectedDate,
+        dto.durationMinutes,
+        excludeAppointmentId
       );
 
       return {
@@ -211,7 +253,13 @@ export class AvailabilityService {
     const staffWithSlots = await Promise.all(
       staff.map(async currentStaff => ({
         staff: currentStaff,
-        slots: await this.calculateStaffSlots(dto.serviceId, currentStaff.id, selectedDate),
+        slots: await this.calculateStaffSlots(
+          dto.serviceId,
+          currentStaff.id,
+          selectedDate,
+          dto.durationMinutes,
+          excludeAppointmentId
+        ),
       }))
     );
 
@@ -247,7 +295,7 @@ export class AvailabilityService {
     };
   }
 
-  async getAvailableDates(dto: GetAvailableDatesDto) {
+  async getAvailableDates(dto: GetAvailableDatesDto, excludeAppointmentId?: number) {
     const availableDates: { date: string; available: boolean }[] = [];
     const staff = await this.staffService.getByServiceId(dto.serviceId);
     const staffIds = dto.staffId ? [dto.staffId] : staff.map(s => s.id);
@@ -260,7 +308,13 @@ export class AvailabilityService {
         const date = new Date();
         date.setHours(0, 0, 0, 0);
         date.setDate(date.getDate() + offset);
-        const slots = await this.calculateStaffSlots(dto.serviceId, dto.staffId, date);
+        const slots = await this.calculateStaffSlots(
+          dto.serviceId,
+          dto.staffId,
+          date,
+          dto.durationMinutes,
+          excludeAppointmentId
+        );
         availableDates.push({ date: this.formatDate(date), available: slots.length > 0 });
       }
       return { staffIds, dates: availableDates };
@@ -272,7 +326,15 @@ export class AvailabilityService {
       date.setDate(date.getDate() + offset);
 
       const staffSlots = await Promise.all(
-        staff.map(currentStaff => this.calculateStaffSlots(dto.serviceId, currentStaff.id, date))
+        staff.map(currentStaff =>
+          this.calculateStaffSlots(
+            dto.serviceId,
+            currentStaff.id,
+            date,
+            dto.durationMinutes,
+            excludeAppointmentId
+          )
+        )
       );
       const hasAvailableSlots = staffSlots.some(slots => slots.length > 0);
       availableDates.push({ date: this.formatDate(date), available: hasAvailableSlots });

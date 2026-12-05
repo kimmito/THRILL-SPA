@@ -48,11 +48,7 @@ model Review {
   staffId   Int?     @map("staff_id")
   staff     Staff?   @relation(fields: [staffId], references: [id], onDelete: SetNull)
 
-<<<<<<< Updated upstream
   @@index([staffId, sortOrder])
-=======
-  @@index([staffId])
->>>>>>> Stashed changes
   @@map("reviews")
 }
 
@@ -301,7 +297,7 @@ enum AppointmentStatus {
   CONFIRMED
   CANCELLED
   COMPLETED
-  NO_SHOW
+  NOT_COME
 }
 
 enum Section {

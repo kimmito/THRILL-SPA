@@ -2,7 +2,10 @@ import { getAppointmentUrl } from '@/config/api.config'
 
 import { request } from '@/api/request.api'
 
+import type { AppointmentSettingsSubmitValues } from '@/features/admin/components/sections/appointments/appointment.schema'
 import type { Appointment } from '@/features/booking/types/booking.types'
+
+export type AdminAppointmentInput = AppointmentSettingsSubmitValues
 
 export const AdminAppointmentsService = {
 	async getAll() {
@@ -12,8 +15,27 @@ export const AdminAppointmentsService = {
 		})
 	},
 
+	async createAppointment(data: AdminAppointmentInput) {
+		return request<Appointment>({
+			url: getAppointmentUrl('/admin/create'),
+			method: 'POST',
+			data
+		})
+	},
+
+	async updateAppointment(
+		appointmentId: number,
+		data: Partial<AdminAppointmentInput>
+	) {
+		return request<Appointment>({
+			url: getAppointmentUrl(`/admin/update/${appointmentId}`),
+			method: 'PATCH',
+			data
+		})
+	},
+
 	async cancelAppointment(appointmentId: number) {
-		return request<void>({
+		return request<Appointment>({
 			url: getAppointmentUrl(`/admin/cancel/${appointmentId}`),
 			method: 'PATCH'
 		})

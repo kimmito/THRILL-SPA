@@ -13,6 +13,10 @@ interface SettingsModalProps {
 	isCreating?: boolean
 	isSaving?: boolean
 	editFormId?: string
+	deleteTitle?: string
+	deleteDescription?: string
+	deleteButtonText?: string
+	deleteConfirmText?: string
 }
 
 export const SettingsModal = ({
@@ -25,6 +29,10 @@ export const SettingsModal = ({
 	isCreating = false,
 	isSaving = false,
 	editFormId,
+	deleteTitle = 'Удаление расписания',
+	deleteDescription = 'Вы уверены, что хотите удалить это расписание?',
+	deleteButtonText = 'Удалить',
+	deleteConfirmText = 'Удалить',
 	children
 }: PropsWithChildren<SettingsModalProps>) => {
 	useEffect(() => {
@@ -60,18 +68,18 @@ export const SettingsModal = ({
 			title={null}
 			open={open}
 			onCancel={onCancel}
-			closable={!isEditing}
-			keyboard={!isEditing}
-			maskClosable={!isEditing}
+			closable={!isSaving}
+			keyboard={!isSaving}
+			maskClosable={!isSaving}
 			footer={
 				<div className='flex items-center justify-between gap-3'>
 					<div>
 						{!isEditing && !isCreating && onDelete && (
 							<Popconfirm
-								title='Удаление расписания'
-								description='Вы уверены, что хотите удалить это расписание?'
+								title={deleteTitle}
+								description={deleteDescription}
 								onConfirm={onDelete}
-								okText='Удалить'
+								okText={deleteConfirmText}
 								cancelText='Отмена'
 								okButtonProps={{
 									danger: true,
@@ -89,10 +97,10 @@ export const SettingsModal = ({
 										border: '1px solid #786a99',
 										borderRadius: 8,
 										boxShadow: '0 12px 32px rgba(0, 0, 0, 0.5)',
-										padding: 15,
+										padding: 15
 									},
-									title: { color: '#e8e8e8', fontWeight: 600, marginLeft: 5},
-									content: { color: '#cccccc', marginBottom:5 }
+									title: { color: '#e8e8e8', fontWeight: 600, marginLeft: 5 },
+									content: { color: '#cccccc', marginBottom: 5 }
 								}}
 							>
 								<AppButton
@@ -100,7 +108,7 @@ export const SettingsModal = ({
 									disabled={isSaving}
 									className='!text-red-500 hover:!text-red-400'
 								>
-									Удалить
+									{deleteButtonText}
 								</AppButton>
 							</Popconfirm>
 						)}

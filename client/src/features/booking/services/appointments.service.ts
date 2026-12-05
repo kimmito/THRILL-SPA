@@ -26,5 +26,13 @@ export const AppointmentsService = {
 			url: getAppointmentUrl(`/cancel/${appointmentId}`),
 			method: 'PATCH'
 		})
+	},
+
+	async rescheduleMyAppointment(appointmentId: number, startAt: string) {
+		return request<Appointment>({
+			url: getAppointmentUrl(`/reschedule/${appointmentId}`),
+			method: 'PATCH',
+			data: { startAt }
+		})
 	}
 }

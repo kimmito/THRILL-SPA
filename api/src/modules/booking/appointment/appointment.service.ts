@@ -12,6 +12,7 @@ import { PrismaService } from '@src/prisma/prisma.service';
 import { AvailabilityService } from '../availability/availability.service';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { RescheduleAppointmentDto } from './dto/reschedule-appointment.dto';
+import { CreateAdminAppointmentDto, UpdateAdminAppointmentDto } from './dto/admin-appointment.dto';
 import { REQUIRE_AUTH_FOR_BOOKING } from '@src/config/booking.config';
 
 const ACTIVE_STATUSES: AppointmentStatus[] = [
@@ -90,17 +91,139 @@ export class AppointmentsService {
     });
   }
 
+  async createAppointmentAsAdmin(dto: CreateAdminAppointmentDto) {
+    const service = await this.availabilityService.getBookableService(dto.serviceId);
+    const staff = await this.getBookableStaff(service.id, dto.staffId);
+    const startAt = new Date(dto.startAt);
+    const durationMinutes = dto.durationMinutes ?? service.durationMinutes;
+    const status = dto.status ?? AppointmentStatus.PENDING;
+    const endAt = ACTIVE_STATUSES.includes(status)
+      ? await this.availabilityService.assertSlotAvailableWithDuration(
+          service.id,
+          staff.id,
+          startAt,
+          durationMinutes
+        )
+      : this.getEndAt(startAt, durationMinutes);
+
+    try {
+      return await this.service.client.appointment.create({
+        data: {
+          name: dto.name,
+          phone: this.normalizePhone(dto.phone),
+          guestEmail: dto.guestEmail,
+          staffId: staff.id,
+          serviceId: service.id,
+          startAt,
+          endAt,
+          status,
+          comment: dto.comment,
+          serviceNameSnapshot: service.name,
+          staffNameSnapshot: staff.name,
+          priceSnapshot: dto.price ?? service.price,
+          durationMinutesSnapshot: durationMinutes,
+        },
+      });
+    } catch (error: unknown) {
+      if (this.isAppointmentOverlapError(error)) {
+        throw new ConflictException('Выбранное время уже занято');
+      }
+      throw error;
+    }
+  }
+
+  async updateAppointmentAsAdmin(appointmentId: number, dto: UpdateAdminAppointmentDto) {
+    const appointment = await this.service.client.appointment.findUnique({
+      where: { id: appointmentId },
+    });
+
+    if (!appointment) {
+      throw new NotFoundException('Запись не найдена');
+    }
+
+    const serviceId = dto.serviceId ?? appointment.serviceId;
+    const staffId = dto.staffId ?? appointment.staffId;
+    const startAt = dto.startAt ? new Date(dto.startAt) : appointment.startAt;
+    const nextStatus = dto.status ?? appointment.status;
+    const serviceChanged = serviceId !== appointment.serviceId;
+    const staffChanged = staffId !== appointment.staffId;
+    const scheduleChanged =
+      dto.startAt !== undefined ||
+      serviceChanged ||
+      staffChanged ||
+      dto.durationMinutes !== undefined;
+    const needsAvailabilityCheck =
+      scheduleChanged ||
+      (ACTIVE_STATUSES.includes(nextStatus) && !ACTIVE_STATUSES.includes(appointment.status));
+
+    let service: Awaited<ReturnType<AvailabilityService['getBookableService']>> | undefined;
+    let staff: Awaited<ReturnType<AppointmentsService['getBookableStaff']>> | undefined;
+    let durationMinutes = dto.durationMinutes ?? appointment.durationMinutesSnapshot;
+    let endAt = appointment.endAt;
+
+    if (needsAvailabilityCheck) {
+      service = await this.availabilityService.getBookableService(serviceId);
+      staff = await this.getBookableStaff(serviceId, staffId);
+      if (serviceChanged && dto.durationMinutes === undefined) {
+        durationMinutes = service.durationMinutes;
+      }
+
+      endAt = ACTIVE_STATUSES.includes(nextStatus)
+        ? await this.availabilityService.assertSlotAvailableWithDuration(
+            serviceId,
+            staffId,
+            startAt,
+            durationMinutes,
+            appointment.id
+          )
+        : this.getEndAt(startAt, durationMinutes);
+    }
+
+    const data = {
+      ...(dto.name !== undefined ? { name: dto.name.trim() } : {}),
+      ...(dto.phone !== undefined ? { phone: this.normalizePhone(dto.phone) } : {}),
+      ...(dto.guestEmail !== undefined ? { guestEmail: dto.guestEmail } : {}),
+      ...(dto.comment !== undefined ? { comment: dto.comment } : {}),
+      ...(dto.status !== undefined ? { status: dto.status } : {}),
+      ...(needsAvailabilityCheck
+        ? { startAt, endAt, durationMinutesSnapshot: durationMinutes }
+        : {}),
+      ...(serviceChanged && service
+        ? {
+            serviceId,
+            serviceNameSnapshot: service.name,
+            priceSnapshot: dto.price ?? service.price,
+          }
+        : dto.price !== undefined
+          ? { priceSnapshot: dto.price }
+          : {}),
+      ...(staffChanged && staff ? { staffId, staffNameSnapshot: staff.name } : {}),
+    };
+
+    try {
+      return await this.service.client.appointment.update({
+        where: { id: appointmentId },
+        data,
+      });
+    } catch (error: unknown) {
+      if (this.isAppointmentOverlapError(error)) {
+        throw new ConflictException('Новое время пересекается с другой записью');
+      }
+      throw error;
+    }
+  }
+
   async cancelAppointmentAsAdmin(appointmentId: number) {
     const result = await this.service.client.appointment.updateMany({
       where: {
         id: appointmentId,
         status: { in: ACTIVE_STATUSES },
       },
-      data: { status: 'CANCELLED' },
+      data: { status: AppointmentStatus.CANCELLED },
     });
 
     if (result.count !== 1) {
-      throw new NotFoundException('Запись не найдена или уже отменена');
+      throw new NotFoundException('Активная запись не найдена');
     }
 
     return this.service.client.appointment.findUniqueOrThrow({
@@ -121,16 +244,54 @@ export class AppointmentsService {
     }
 
     const startAt = new Date(dto.startAt);
-    const endAt = await this.availabilityService.assertSlotAvailable(
+    const endAt = await this.availabilityService.assertSlotAvailableWithDuration(
       appointment.serviceId,
       appointment.staffId,
       startAt,
+      appointment.durationMinutesSnapshot,
       appointment.id
     );
 
+    return this.saveRescheduledAppointment(appointment.id, startAt, endAt);
+  }
+
+  async rescheduleMyAppointment(
+    appointmentId: number,
+    userId: string,
+    dto: RescheduleAppointmentDto
+  ) {
+    const appointment = await this.service.client.appointment.findFirst({
+      where: {
+        id: appointmentId,
+        userId,
+        status: { in: ACTIVE_STATUSES },
+      },
+    });
+
+    if (!appointment) {
+      throw new NotFoundException('Запись не найдена или недоступна для переноса');
+    }
+
+    if (appointment.startAt.getTime() - Date.now() < CANCELLATION_WINDOW_MS) {
+      throw new ConflictException('Нельзя перенести запись менее чем за 2 часа');
+    }
+
+    const startAt = new Date(dto.startAt);
+    const endAt = await this.availabilityService.assertSlotAvailableWithDuration(
+      appointment.serviceId,
+      appointment.staffId,
+      startAt,
+      appointment.durationMinutesSnapshot,
+      appointment.id
+    );
+
+    return this.saveRescheduledAppointment(appointment.id, startAt, endAt);
+  }
+
+  private async saveRescheduledAppointment(appointmentId: number, startAt: Date, endAt: Date) {
     try {
       return await this.service.client.appointment.update({
-        where: { id: appointment.id },
+        where: { id: appointmentId },
         data: { startAt, endAt },
       });
     } catch (error: unknown) {
@@ -139,6 +300,33 @@ export class AppointmentsService {
       }
       throw error;
     }
+  }
+
+  private async getBookableStaff(serviceId: number, staffId: number) {
+    const staff = await this.service.client.staff.findFirst({
+      where: {
+        id: staffId,
+        isActive: true,
+        staffServices: { some: { serviceId } },
+      },
+    });
+
+    if (!staff) {
+      throw new NotFoundException('Сотрудник не оказывает услугу или недоступен');
+    }
+
+    return staff;
+  }
+
+  private getEndAt(startAt: Date, durationMinutes: number) {
+    if (Number.isNaN(startAt.getTime())) {
+      throw new BadRequestException('Укажите корректные дату и время');
+    }
+    if (!Number.isInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 1440) {
+      throw new BadRequestException('Длительность услуги должна быть от 1 до 1440 минут');
+    }
+
+    return new Date(startAt.getTime() + durationMinutes * 60_000);
   }
 
   async createAppointment(dto: CreateAppointmentDto, user?: User) {
