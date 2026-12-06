@@ -21,7 +21,8 @@ export const useAuth = () => {
 		queryKey: ['auth', 'me'],
 		queryFn: () => AuthService.me(),
 		retry: false,
-		staleTime: 5 * 60 * 1000
+		staleTime: 5 * 60 * 1000,
+		refetchOnWindowFocus: false
 	})
 
 	const status: AuthStatus = isLoading
