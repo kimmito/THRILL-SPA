@@ -27,24 +27,24 @@ const menuSections = [
 				icon: GrSchedules,
 				end: true
 			},
-			{
-				to: '/admin/schedule/time-off',
-				label: 'Отпуска',
-				icon: FaUmbrellaBeach,
-				nested: true
-			},
-			{
-				to: '/admin/schedule/breaks',
-				label: 'Перерывы',
-				icon: FaCoffee,
-				nested: true
-			},
-			{
-				to: '/admin/schedule/closures',
-				label: 'Закрытия',
-				icon: FaCalendarTimes,
-				nested: true
-			},
+			// {
+			// 	to: '/admin/schedule/time-off',
+			// 	label: 'Отпуска',
+			// 	icon: FaUmbrellaBeach,
+			// 	nested: true
+			// },
+			// {
+			// 	to: '/admin/schedule/breaks',
+			// 	label: 'Перерывы',
+			// 	icon: FaCoffee,
+			// 	nested: true
+			// },
+			// {
+			// 	to: '/admin/schedule/closures',
+			// 	label: 'Закрытия',
+			// 	icon: FaCalendarTimes,
+			// 	nested: true
+			// },
 			{
 				to: '/admin/appointments',
 				label: 'Записи',
@@ -72,21 +72,21 @@ const menuSections = [
 				label: 'Отзывы',
 				icon: MdOutlineFeedback
 			},
-			{ to: '/admin/portfolio', label: 'Портфолио', icon: FaImages },
-			{ to: '/admin/offers', label: 'Акции', icon: FaTags },
-			{ to: '/admin/shop', label: 'Магазин', icon: FaStore, end: true },
-			{
-				to: '/admin/shop/products',
-				label: 'Товары',
-				icon: FaBoxOpen,
-				nested: true
-			},
-			{
-				to: '/admin/shop/categories',
-				label: 'Категории товаров',
-				icon: FaBriefcase,
-				nested: true
-			}
+			// { to: '/admin/portfolio', label: 'Портфолио', icon: FaImages },
+			// { to: '/admin/offers', label: 'Акции', icon: FaTags },
+			// { to: '/admin/shop', label: 'Магазин', icon: FaStore, end: true },
+			// {
+			// 	to: '/admin/shop/products',
+			// 	label: 'Товары',
+			// 	icon: FaBoxOpen,
+			// 	nested: true
+			// },
+			// {
+			// 	to: '/admin/shop/categories',
+			// 	label: 'Категории товаров',
+			// 	icon: FaBriefcase,
+			// 	nested: true
+			// }
 		]
 	}
 ]
