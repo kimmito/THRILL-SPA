@@ -3,7 +3,9 @@ import { Navigate } from 'react-router'
 
 import type { UserRole } from '@/types/user.types'
 
+import { AdminPlaceholderPage } from '@/features/admin/components/AdminPlaceholderPage'
 import { AppointmentsPage } from '@/features/admin/components/sections/appointments/AppointmentsPage'
+import { CategoriesPage } from '@/features/admin/components/sections/categories/CategoriesPage'
 import { ReviewsPage } from '@/features/admin/components/sections/reviews/ReviewsPage'
 import { SchedulePage } from '@/features/admin/components/sections/schedule/SchedulePage'
 import { ServicesPage } from '@/features/admin/components/sections/services/ServicesPage'
@@ -32,6 +34,11 @@ export interface IRoute {
 
 const AdminIndexRedirect: ComponentType = () =>
 	createElement(Navigate, { to: 'schedule', replace: true })
+
+const adminPlaceholder =
+	(title: string): ComponentType =>
+	() =>
+		createElement(AdminPlaceholderPage, { title })
 
 export const appRoutes: IRoute[] = [
 	{
@@ -88,6 +95,26 @@ export const appRoutes: IRoute[] = [
 				component: SchedulePage
 			},
 			{
+				path: 'schedule/time-off',
+				title: 'Отпуска',
+				component: adminPlaceholder('Отпуска')
+			},
+			{
+				path: 'schedule/breaks',
+				title: 'Перерывы',
+				component: adminPlaceholder('Перерывы')
+			},
+			{
+				path: 'schedule/closures',
+				title: 'Закрытия',
+				component: adminPlaceholder('Закрытия')
+			},
+			{
+				path: 'schedule/availability',
+				title: 'Доступность',
+				component: adminPlaceholder('Доступность')
+			},
+			{
 				path: 'staff',
 				title: 'Сотрудники',
 				component: StaffPage
@@ -106,6 +133,41 @@ export const appRoutes: IRoute[] = [
 				path: 'appointments',
 				title: 'Записи',
 				component: AppointmentsPage
+			},
+			{
+				path: 'portfolio',
+				title: 'Портфолио',
+				component: adminPlaceholder('Портфолио')
+			},
+			{
+				path: 'offers',
+				title: 'Акции',
+				component: adminPlaceholder('Акции')
+			},
+			{
+				path: 'service-categories',
+				title: 'Категории услуг',
+				component: CategoriesPage
+			},
+			{
+				path: 'shop',
+				title: 'Магазин',
+				component: adminPlaceholder('Магазин')
+			},
+			{
+				path: 'shop/products',
+				title: 'Товары',
+				component: adminPlaceholder('Товары')
+			},
+			{
+				path: 'shop/categories',
+				title: 'Категории товаров',
+				component: adminPlaceholder('Категории товаров')
+			},
+			{
+				path: 'posts',
+				title: 'Публикации',
+				component: adminPlaceholder('Публикации')
 			}
 		]
 	}
