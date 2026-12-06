@@ -7,6 +7,7 @@ import {
 	type AdminScheduleRow,
 	useAdminSchedules
 } from '../../../hooks/useAdminSchedules'
+import { AdminTableLayout } from '../../AdminTableLayout'
 import { DataTable } from '../../DataTable'
 import { SettingsModal } from '../../SettingsModal'
 
@@ -123,22 +124,27 @@ export const SchedulePage = () => {
 	]
 
 	return (
-		<div className='relative'>
-			<AppButton
-				appVariant='outline'
-				className='absolute top-0 left-0'
-				onClick={() => setIsCreating(true)}
+		<>
+			<AdminTableLayout
+				title='График работы'
+				action={
+					<AppButton
+						appVariant='outline'
+						onClick={() => setIsCreating(true)}
+						disabled={isCreatingSchedule}
+					>
+						Добавить
+					</AppButton>
+				}
 			>
-				Добавить
-			</AppButton>
-
-			<DataTable<AdminScheduleRow>
-				dataSource={schedules}
-				columns={columns}
-				rowKey='id'
-				loading={isLoading}
-				alwaysVisibleKeys={['actions']}
-			/>
+				<DataTable<AdminScheduleRow>
+					dataSource={schedules}
+					columns={columns}
+					rowKey='id'
+					loading={isLoading}
+					alwaysVisibleKeys={['actions']}
+				/>
+			</AdminTableLayout>
 
 			<SettingsModal
 				open={selectedScheduleId !== null}
@@ -157,6 +163,7 @@ export const SchedulePage = () => {
 						dayName={
 							daysOfWeek[selectedSchedule.dayOfWeek] ?? 'Неизвестный день'
 						}
+						formId='schedule-settings-form'
 						formatTime={formatTime}
 						onSubmit={saveSchedule}
 						isEditing={isEditing}
@@ -178,6 +185,6 @@ export const SchedulePage = () => {
 					/>
 				)}
 			</SettingsModal>
-		</div>
+		</>
 	)
 }
