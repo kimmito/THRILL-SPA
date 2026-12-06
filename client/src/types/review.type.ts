@@ -5,4 +5,8 @@ export type Review = {
 	date: string
 	author: string
 	text: string
+	staffId?: number | null
+	staff?: { name: string } | null
+	sortOrder?: number
+	isVisible?: boolean
 }
