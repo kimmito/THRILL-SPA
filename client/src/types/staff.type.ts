@@ -9,6 +9,14 @@ export type Staff = {
 	reviews: StaffReview[]
 }
 
+export type AdminStaff = Pick<
+	Staff,
+	'id' | 'name' | 'photoPath' | 'role' | 'isActive'
+> & {
+	sortOrder: number
+	services: Array<{ id: number; name: string }>
+}
+
 export type StaffReview = {
 	id: number
 	stars: number
