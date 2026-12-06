@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 
 import { AppButton } from '@/components/ui/appButton/AppButton'
 
+import { AdminTableLayout } from '../../AdminTableLayout'
 import { DataTable } from '../../DataTable'
 import { SettingsModal } from '../../SettingsModal'
 import '../schedule/ScheduleCreateForm.css'
@@ -237,39 +238,42 @@ export const AppointmentsPage = () => {
 
 	return (
 		<div className='appointments-admin-page relative'>
-			<h1 className='mb-5 text-2xl font-semibold text-head'>Записи</h1>
-
-			<div className='mb-4 flex flex-wrap gap-3'>
-				<Input
-					allowClear
-					value={searchValue}
-					onChange={event => setSearchValue(event.target.value)}
-					placeholder='Поиск по клиенту, телефону, услуге или мастеру'
-					className='appointment-filter-input w-full max-w-lg'
-				/>
-				<Select
-					value={statusFilter}
-					onChange={setStatusFilter}
-					size='large'
-					className='schedule-create-select min-w-56'
-					classNames={{
-						popup: { root: 'schedule-create-select-popup' }
-					}}
-					options={[
-						{ value: 'ALL', label: 'Все статусы' },
-						...appointmentStatusOptions
-					]}
-				/>
-			</div>
-
-			<div className='relative'>
-				<AppButton
-					appVariant='outline'
-					className='absolute top-0 left-0'
-					onClick={() => setIsCreating(true)}
-				>
-					Добавить
-				</AppButton>
+			<AdminTableLayout
+				title='Записи'
+				action={
+					<AppButton
+						appVariant='outline'
+						onClick={() => setIsCreating(true)}
+						disabled={createAppointment.isPending}
+					>
+						Добавить
+					</AppButton>
+				}
+				toolbar={
+					<>
+						<Input
+							allowClear
+							value={searchValue}
+							onChange={event => setSearchValue(event.target.value)}
+							placeholder='Поиск по клиенту, телефону, услуге или мастеру'
+							className='appointment-filter-input w-full max-w-lg'
+						/>
+						<Select
+							value={statusFilter}
+							onChange={setStatusFilter}
+							size='large'
+							className='schedule-create-select min-w-56'
+							classNames={{
+								popup: { root: 'schedule-create-select-popup' }
+							}}
+							options={[
+								{ value: 'ALL', label: 'Все статусы' },
+								...appointmentStatusOptions
+							]}
+						/>
+					</>
+				}
+			>
 				{isError ? (
 					<p className='py-8 text-center text-red-400'>
 						Не удалось загрузить список записей.
@@ -283,7 +287,7 @@ export const AppointmentsPage = () => {
 						alwaysVisibleKeys={['actions']}
 					/>
 				)}
-			</div>
+			</AdminTableLayout>
 
 			<SettingsModal
 				open={selectedAppointmentId !== null}
