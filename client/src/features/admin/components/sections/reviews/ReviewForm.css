@@ -1,0 +1,57 @@
+.review-date-input::-webkit-calendar-picker-indicator {
+	filter: brightness(0) saturate(100%) invert(9%) sepia(15%) saturate(1100%)
+		hue-rotate(219deg) brightness(92%) contrast(94%);
+	opacity: 1;
+}
+
+.review-staff-select.ant-select {
+	height: 56px;
+	min-height: 56px;
+	padding: 0;
+}
+
+.review-staff-select .ant-select-selector {
+	height: 56px;
+}
+
+.review-staff-select .ant-select-content {
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+.review-staff-select.ant-select .ant-select-arrow {
+	right: 16px;
+	inset-inline-end: 16px;
+}
+
+.review-visibility-checkbox.ant-checkbox-wrapper {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	color: var(--color-copy);
+}
+
+.review-visibility-checkbox .ant-checkbox-inner {
+	width: 20px;
+	height: 20px;
+	border-color: var(--color-line);
+	background: var(--color-dark);
+}
+
+.review-visibility-checkbox .ant-checkbox-checked .ant-checkbox-inner {
+	border-color: var(--color-base);
+	background: var(--color-base);
+}
+
+.review-visibility-checkbox .ant-checkbox-checked .ant-checkbox-inner::after {
+	border-color: var(--color-accent);
+}
+
+.review-visibility-checkbox.ant-checkbox-wrapper:hover .ant-checkbox-inner,
+.review-visibility-checkbox .ant-checkbox:hover .ant-checkbox-inner {
+	border-color: var(--color-accent);
+}
+
+.review-visibility-checkbox .ant-checkbox-checked::after {
+	border-color: var(--color-accent);
+}
