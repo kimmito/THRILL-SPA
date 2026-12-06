@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import { Loader } from '@/components/ui/Loader'
 import { AppButton } from '@/components/ui/appButton/AppButton'
@@ -11,6 +11,28 @@ export const UserAppointments = () => {
 	const { appointments, isLoading, isError } = useGetMyAppointments()
 	const { openBooking } = useBooking()
 	const [currentTime, setCurrentTime] = useState<number | null>(null)
+	const sortedAppointments = useMemo(() => {
+		const now = currentTime ?? 0
+
+		return [...(appointments ?? [])].sort((left, right) => {
+			const leftCancelled = left.status === 'CANCELLED'
+			const rightCancelled = right.status === 'CANCELLED'
+			if (leftCancelled !== rightCancelled) {
+				return leftCancelled ? 1 : -1
+			}
+
+			const leftStart = new Date(left.startAt).getTime()
+			const rightStart = new Date(right.startAt).getTime()
+			const leftUpcoming = leftStart >= now
+			const rightUpcoming = rightStart >= now
+
+			if (leftUpcoming !== rightUpcoming) {
+				return leftUpcoming ? -1 : 1
+			}
+
+			return leftUpcoming ? leftStart - rightStart : rightStart - leftStart
+		})
+	}, [appointments, currentTime])
 
 	useEffect(() => {
 		const updateCurrentTime = () => setCurrentTime(Date.now())
@@ -31,7 +53,7 @@ export const UserAppointments = () => {
 					<Loader />
 				) : isError ? (
 					<p className='text-xl'>Не удалось загрузить записи</p>
-				) : !appointments || appointments.length < 1 ? (
+				) : sortedAppointments.length < 1 ? (
 					<div>
 						<p className='text-xl '>У вас нет записей</p>
 						<AppButton
@@ -42,7 +64,7 @@ export const UserAppointments = () => {
 						</AppButton>
 					</div>
 				) : (
-					appointments.map(appointment => (
+					sortedAppointments.map(appointment => (
 						<AppointmentRow
 							key={appointment.id}
 							appointment={appointment}
